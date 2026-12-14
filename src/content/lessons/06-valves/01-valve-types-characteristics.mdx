@@ -1,0 +1,61 @@
+---
+title: 'Valve types and flow characteristics'
+module: '06-valves'
+order: 1
+summary: 'Ball, globe and butterfly, and why the valve you test on a bench behaves differently in your plant.'
+minutes: 15
+objectives:
+  - 'Compare ball, globe and butterfly valves'
+  - 'Explain linear, equal-percentage and quick-opening characteristics'
+  - 'Use valve authority to predict the installed characteristic'
+---
+
+import CharacteristicLab from '@/components/labs/CharacteristicLab';
+
+## The main valve types
+
+| Type | How it works | Strengths | Weaknesses | Typical use |
+| --- | --- | --- | --- | --- |
+| **Globe** | A plug moves up and down against a seat | Best throttling control, many trim options, high FL | Heavy, high pressure drop, expensive in large sizes | Most control valves in process plants |
+| **Ball** | A rotating ball with a bore; quarter-turn | Tight shut-off, high capacity, low cost | Lower FL (more cavitation risk); full-bore types are poor at throttling | On/off isolation, ESD valves; segmented (V-port) ball for control |
+| **Butterfly** | A rotating disc in the flow | Light, cheap, compact in large sizes | Limited throttling range, high torque | Large water and cooling lines, HVAC |
+| **Gate** | A wedge slides across the flow | Full bore, low ΔP when open | Not for throttling | Manual isolation |
+
+**Control valves** modulate the flow continuously. **On/off (shut-down) valves** are either open or closed, and are often tagged XV, SDV or ESDV.
+
+## Flow characteristic
+
+The **characteristic** is the relationship between valve travel (how far it's open) and flow. It is built into the shape of the trim:
+
+- **Linear:** flow proportional to travel.
+- **Equal-percentage:** each equal increment of travel changes the flow by an equal **percentage** of the flow at that moment, so it is small near closed and large near open.
+- **Quick-opening:** most of the flow in the first part of the travel. Used for on/off duty.
+
+That is the **inherent** characteristic, measured with constant ΔP across the valve. In your plant, ΔP across the valve **drops** as flow rises, because the pipes, exchangers and fittings take more of it. What you actually get is the **installed** characteristic.
+
+## Try it yourself
+
+<CharacteristicLab client:visible />
+
+## Valve authority
+
+```text
+N = ΔP across the valve at maximum flow / total system ΔP
+```
+
+- **High authority (N > 0.5):** the valve dominates, and installed ≈ inherent. A linear trim is fine.
+- **Low authority (N < 0.3):** the system dominates. Linear becomes quick-opening-like; **equal-%** becomes nearly linear installed. Most process applications end up here, which is why equal-% is the default choice.
+
+The goal is a roughly **constant loop gain** across the operating range, so the controller, tuned once, behaves the same at low and high flow.
+
+<details>
+<summary>A linear valve in a long pipeline (N = 0.1) controls well at high flow, but oscillates at low flow. Why?</summary>
+
+At low authority, a linear valve's installed curve is very steep near closed (high gain), so small movements make big flow changes. An equal-% trim would flatten the gain.
+</details>
+
+## Key takeaways
+
+- Globe for control, ball for shut-off, butterfly for big and cheap.
+- Inherent characteristic ≠ installed characteristic.
+- Low authority → choose equal-percentage.

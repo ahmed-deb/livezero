@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/*
+ * LiveZero brand tokens.
+ * Keep these in sync with src/components/brand/tokens.ts (used inside SVG labs).
+ */
+@theme {
+  /* Primary — navy */
+  --color-navy: #1a2e40;       /* Deep Navy: headers, titles, main dark background */
+  --color-navy-soft: #2c3e50;  /* Soft Navy: large blocks, dark panels */
+
+  /* Secondary — grays */
+  --color-mist: #bdc3c7;       /* Light Gray: borders, secondary on dark */
+  --color-steel: #7f8c8d;      /* Medium Gray: secondary/body text */
+  --color-cloud: #ececec;      /* Very Light Gray: page background, soft panels */
+
+  /* Accents */
+  --color-live: #1abc9c;       /* Teal: primary accent, "signal is live" */
+  --color-warn: #f39c12;       /* Orange: energy, warnings, under/over-range */
+  --color-ok: #27ae60;         /* Green: healthy / pass */
+  --color-fault: #c0392b;      /* Red: faults only (added for I&C alarm meaning) */
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background: var(--color-cloud);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers in readouts should not jump around as they change. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lesson prose tuned to the brand. */
+.prose-lz {
+  --tw-prose-body: var(--color-navy-soft);
+  --tw-prose-headings: var(--color-navy);
+  --tw-prose-links: #12876f;
+  --tw-prose-bold: var(--color-navy);
+  --tw-prose-code: var(--color-navy);
+  --tw-prose-quotes: var(--color-navy-soft);
+  --tw-prose-quote-borders: var(--color-live);
+  --tw-prose-bullets: var(--color-live);
+  --tw-prose-counters: var(--color-steel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

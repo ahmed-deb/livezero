@@ -1,0 +1,55 @@
+---
+title: 'HART communication principles'
+module: '07-hart-field'
+order: 1
+summary: 'How a digital conversation shares two wires with the 4–20 mA signal, without disturbing it.'
+minutes: 13
+objectives:
+  - 'Explain FSK and why HART doesn’t disturb the analog signal'
+  - 'Know the wiring requirements: 250 Ω, where to connect'
+  - 'Describe multidrop and burst mode'
+---
+
+import HartSignalLab from '@/components/labs/HartSignalLab';
+
+**HART** (Highway Addressable Remote Transducer) adds digital communication to an ordinary 4–20 mA loop. The analog signal still carries the main measurement to the DCS. HART adds **configuration, diagnostics, extra variables, and the device's identity**, on the same two wires.
+
+## Frequency Shift Keying
+
+HART uses the **Bell 202** standard:
+
+- **1200 Hz = logic 1**, **2200 Hz = logic 0**
+- **1200 bits per second**
+- A ±0.5 mA sine wave superimposed on the DC loop current
+
+Because the sine wave averages to **zero**, the DCS analog input (which filters out fast changes) still reads the true 4–20 mA value.
+
+## Try it yourself
+
+<HartSignalLab client:visible />
+
+## Wiring rules
+
+- HART needs **at least 230–250 Ω** of loop resistance (up to about 600 Ω or more) for the signal to develop a usable voltage. Without it, the communicator can't talk to the device.
+- Connect the communicator **across the transmitter** or **across the resistor**, never in series.
+- Use twisted-pair, shielded cable; ground the shield at one end only.
+
+## Masters and devices
+
+- The **device** (transmitter, positioner) answers; the **masters** ask.
+- **Primary master:** the DCS or asset-management system, via HART-enabled I/O.
+- **Secondary master:** a handheld communicator or a laptop with a HART modem and PACTware.
+- **Burst mode:** the device sends data continuously without being asked (used with WirelessHART adapters and HART-to-Modbus gateways).
+- **Multidrop:** up to 15 devices on one pair, each with its own polling address and a fixed 4 mA current, all digital. Used on remote wellheads and tank farms.
+
+<details>
+<summary>A technician connects a HART communicator to a loop but gets "No device found". The loop current is fine. What is the first thing to check?</summary>
+
+The **loop resistance**. If there's no 250 Ω resistor (for example, a low-impedance DCS input), HART can't communicate. Add a resistor (check the voltage budget first, Lesson 0.3), or connect across the transmitter terminals.
+</details>
+
+## Key takeaways
+
+- HART = FSK at 1200/2200 Hz on top of 4–20 mA. Average zero, so the analog value is undisturbed.
+- Needs about 250 Ω in the loop; connect in parallel.
+- Analog for control, digital for everything else.

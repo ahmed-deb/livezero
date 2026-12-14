@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import LessonLayout from '@/layouts/LessonLayout.astro';
+import { moduleById } from '@/data/modules';
+import { url } from '@/lib/url';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('lessons', (l) => !l.data.draft)).sort(
+    (a, b) => a.data.module.localeCompare(b.data.module) || a.data.order - b.data.order,
+  );
+  return all.map((lesson, i) => {
+    const sameModule = (l: (typeof all)[number] | undefined) => l && l.data.module === lesson.data.module;
+    const link = (l: (typeof all)[number] | undefined) => (l ? { href: url(`/learn/${l.id}/`), title: l.data.title } : undefined);
+    return {
+      params: { slug: lesson.id },
+      props: {
+        lesson,
+        prev: sameModule(all[i - 1]) ? link(all[i - 1]) : undefined,
+        next: sameModule(all[i + 1]) ? link(all[i + 1]) : undefined,
+      },
+    };
+  });
+}
+
+const { lesson, prev, next } = Astro.props;
+const mod = moduleById(lesson.data.module);
+if (!mod) throw new Error(`Lesson ${lesson.id} refers to unknown module "${lesson.data.module}"`);
+const { Content } = await render(lesson);
+const lessonNumber = `${Number(mod.number)}.${lesson.data.order}`;
+---
+
+<LessonLayout
+  title={lesson.data.title}
+  summary={lesson.data.summary}
+  minutes={lesson.data.minutes}
+  objectives={lesson.data.objectives}
+  module={mod}
+  lessonNumber={lessonNumber}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</LessonLayout>

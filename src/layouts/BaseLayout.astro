@@ -1,0 +1,46 @@
+---
+import '@/styles/global.css';
+import Logo from '@/components/brand/Logo.astro';
+import { url } from '@/lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'Learn Instrumentation & Control from zero, with interactive labs and animations.' } = Astro.props;
+const fullTitle = title ? `${title} · LiveZero` : 'LiveZero · Start from zero. Stay live.';
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1A2E40" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{fullTitle}</title>
+  </head>
+  <body class="min-h-screen bg-cloud text-navy">
+    <header class="sticky top-0 z-20 bg-navy/95 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+        <a href={url('/')} aria-label="LiveZero home"><Logo dark size={30} /></a>
+        <ul class="flex items-center gap-6 text-sm text-mist">
+          <li><a class="hover:text-white" href={url('/#modules')}>Modules</a></li>
+          <li><a class="hover:text-white" href={url('/learn/00-signals/01-why-4-ma/')}>Start learning</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-20 bg-navy text-mist">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm md:flex-row md:items-center md:justify-between">
+        <Logo dark size={22} />
+        <p>Learn Instrumentation &amp; Control from zero, by doing.</p>
+      </div>
+    </footer>
+  </body>
+</html>

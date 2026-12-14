@@ -1,0 +1,55 @@
+---
+title: 'Interlocks and trips'
+module: '01-drawings'
+order: 3
+summary: 'How plants protect themselves: trip, latch, reset, bypass, and the cause & effect matrix.'
+minutes: 15
+objectives:
+  - 'Explain what an interlock does and why it latches'
+  - 'Read a cause & effect matrix'
+  - 'Understand why bypasses are dangerous and controlled'
+---
+
+import InterlockLab from '@/components/labs/InterlockLab';
+
+**Control** keeps the process at its setpoint. **Interlocks** (trips) act when control has failed and something dangerous is about to happen. They are deliberately simple and blunt: close the valve, stop the pump, and stay that way until a human checks.
+
+## Try it yourself
+
+<InterlockLab client:visible />
+
+## Key ideas
+
+- **Trip setpoint:** for example LSHH at 90 %. It sits above the normal alarm (LAH at 80 %, say), so the operator gets a warning first.
+- **Latch:** after a trip, the final element stays in its safe state even if the condition clears. A plant must not restart itself.
+- **Reset:** a deliberate operator action. It works only when the trip condition has cleared.
+- **Priority:** an interlock overrides the operator's command and the controller's output.
+- **Bypass (override):** used for maintenance or start-up. It is controlled with a permit, a key switch or password, a time limit, and an alarm or log entry. Many accidents happened with a protective function left bypassed.
+
+## Cause & effect matrix
+
+Interlocks are documented in a table: **causes** (initiators) in the rows, **effects** (actions) in the columns.
+
+| Cause ↓ / Effect → | Close XV-101 | Stop P-101 | Alarm |
+| --- | --- | --- | --- |
+| LSHH-101 (≥ 90 %) | **X** | | **X** |
+| LSLL-101 (≤ 10 %) | | **X** | **X** |
+| Emergency stop HS-100 | **X** | **X** | **X** |
+
+When you troubleshoot "why did the pump stop?", start from this matrix.
+
+## SIS: the safety layer
+
+The most critical trips are put in a separate **Safety Instrumented System (SIS)**, designed under **IEC 61511** to a required **Safety Integrity Level (SIL 1–4)**. The SIS has its own sensors, logic solver and final elements, independent from the control system (DCS). Module 7 comes back to proof testing.
+
+<details>
+<summary>The level has fallen back to 85 % after an LSHH trip. The operator commands XV-101 open but it stays closed. Is that a fault?</summary>
+
+No. The trip is **latched**. Someone must press **Reset** before the valve can be opened again.
+</details>
+
+## Key takeaways
+
+- Trip → latch → investigate → reset.
+- The interlock always wins over operator and controller commands.
+- Bypasses are temporary and controlled, and every one must be removed after the work is done.

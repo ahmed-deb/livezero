@@ -1,0 +1,88 @@
+---
+title: 'Calibrating a pressure transmitter'
+module: '02-pressure'
+order: 3
+summary: 'Run a 5-point up/down test, read the error plot, trim zero and span, and prove the result.'
+minutes: 18
+objectives:
+  - 'Run a 5-point as-found / as-left test'
+  - 'Calculate error in % of span'
+  - 'Recognise zero, span and hysteresis errors on a plot'
+  - 'Know the difference between a sensor trim and re-ranging'
+---
+
+import CalibrationLab from '@/components/labs/CalibrationLab';
+
+Every transmitter drifts. Calibration means **comparing it with a more accurate reference**, recording the result, and adjusting it only if needed.
+
+## The equipment
+
+- **Pressure source:** a hand pump (pneumatic or hydraulic) or a pressure controller
+- **Reference standard:** a precision gauge or a documenting calibrator. A common rule of thumb is that it should be at least **4 times more accurate** than the tolerance you are checking.
+- **mA measurement:** a loop calibrator, or a 24 V supply with a precision meter
+- **HART communicator** (or PACTware on a laptop) for smart transmitters, plus **250 Ω** in the loop so HART can communicate
+
+## Error in % of span
+
+```text
+Error (% span) = (measured mA − expected mA) / 16 mA × 100
+Expected mA    = 4 + 16 × (applied − LRV) / (URV − LRV)
+```
+
+Example: at 5 bar on a 0–10 bar transmitter you expect 12.000 mA. It reads 12.040 mA, so the error is 0.040 / 16 × 100 = **+0.25 %** of span.
+
+## The 5-point up/down test
+
+Apply **0 – 25 – 50 – 75 – 100 – 75 – 50 – 25 – 0 %**. Approach each point **from one direction only**: rising on the way up, falling on the way down. If you overshoot a point, go back below it (or above it, on the way down) and approach it again. The gap between the rising and falling readings at the same point is **hysteresis**.
+
+## Reading the error plot
+
+| Pattern | Error type | Fix |
+| --- | --- | --- |
+| Flat line, shifted up or down | **Zero error** | Zero (lower) trim |
+| Tilted line through 0 at 0 % | **Span error** | Upper trim |
+| Curved line | **Non-linearity** | Usually can't be trimmed. Check the sensor, or replace it |
+| Rising and falling lines apart | **Hysteresis** | Can't be trimmed. Must be within tolerance |
+
+## Try it yourself
+
+<CalibrationLab client:visible />
+
+**Things to try:**
+
+1. Run the **as-found** test point by point and watch the error plot build.
+2. Read the diagnosis, then apply the **zero trim**, then the **upper trim**.
+3. Run the **as-left** test and compare it with the grey as-found line.
+4. Click **New transmitter**, and this time do the **upper trim before the zero trim**. What happens to the as-left result?
+
+## Sensor trim vs re-ranging
+
+This is one of the most common mistakes with smart transmitters:
+
+- **Sensor trim (lower/upper trim)** corrects what the transmitter *thinks* the pressure is, by comparing it with your reference. This is real calibration. It requires a known applied pressure.
+- **Re-ranging (changing LRV/URV)** only changes which pressures map to 4 and 20 mA. It does **not** fix an inaccurate sensor. Re-ranging to "make the reading look right" hides the error.
+
+Some technicians also do a **4–20 mA output trim (D/A trim)**. That corrects the analog output circuit against your mA meter, and is a separate step from the sensor trim.
+
+## What goes on the certificate
+
+Tag number, serial number, range, tolerance, the reference standard and its certificate number, **as-found** and **as-left** results, the date, ambient conditions, and your name. The as-found results matter even when you adjust: they show how far the instrument had drifted, and whether the calibration interval is right.
+
+<details>
+<summary>A 0–16 bar transmitter reads 4.10 mA at 0 bar. What is the error?</summary>
+
+0.10 / 16 × 100 = **+0.625 %** of span. That is a zero error.
+</details>
+
+<details>
+<summary>At 100 % it reads 19.80 mA, but at 0 % it reads exactly 4.00 mA. What kind of error is this?</summary>
+
+A **span error** of −1.25 %: zero is correct, but the error grows towards full scale. Fix it with an upper trim.
+</details>
+
+## Key takeaways
+
+- **Test before you touch:** always record the as-found results first.
+- Zero trim first, upper trim second, then verify with an as-left test.
+- Hysteresis cannot be trimmed away, only kept within tolerance.
+- Re-ranging is not calibration.

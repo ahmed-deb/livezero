@@ -1,0 +1,52 @@
+---
+title: 'Cavitation and flashing'
+module: '06-valves'
+order: 3
+summary: 'Why some control valves sound like they are pumping gravel, and how to stop them destroying themselves.'
+minutes: 14
+objectives:
+  - 'Explain the pressure profile through a valve'
+  - 'Tell cavitation from flashing'
+  - 'Know the main ways to prevent cavitation damage'
+---
+
+import CavitationLab from '@/components/labs/CavitationLab';
+
+When liquid passes through a valve, it accelerates through the restriction. At the **vena contracta**, the point of maximum velocity just after the seat, the pressure is at its lowest. Downstream, the flow slows and the pressure **recovers** partly.
+
+```text
+P_vc ≈ P1 − (P1 − P2) / FL²
+```
+
+A low **FL** (high recovery) means a deeper pressure dip for the same overall ΔP.
+
+## Cavitation vs flashing
+
+- **Cavitation:** the pressure at the vena contracta drops below the liquid's **vapour pressure**, so bubbles form. The pressure then recovers **above** vapour pressure, and the bubbles **implode**. Each collapse sends a micro-jet into the metal. Sign: a gravel or crackling noise. Damage: rough, pitted, sponge-like surfaces.
+- **Flashing:** the outlet pressure itself is below the vapour pressure, so the bubbles **never collapse**. The liquid partly turns to vapour and stays that way. Damage: smooth, polished erosion from high-velocity two-phase flow.
+
+Hot water is the classic case: its vapour pressure rises steeply with temperature, so a valve that is quiet at 20 °C can cavitate at 90 °C.
+
+## Try it yourself
+
+<CavitationLab client:visible />
+
+## Fixes
+
+1. **Change the system:** raise P2 by putting the valve lower or further downstream, or by adding a downstream restriction (orifice).
+2. **Split the pressure drop** across two valves in series, or use a **multi-stage trim**, so each stage stays above vapour pressure.
+3. **Anti-cavitation trim:** cages with many small holes that keep the bubble collapse away from metal surfaces.
+4. **Choose a high-FL valve** (globe rather than ball or butterfly).
+5. **For flashing:** you can't stop it (the process sets P2 < Pv), so use **hardened trim** (stellite, tungsten carbide), angle bodies, and a larger outlet to reduce velocity.
+
+<details>
+<summary>A valve on 95 °C water has P1 = 3 bar(a), P2 = 0.7 bar(a). The vapour pressure is 0.85 bar(a). Cavitation or flashing?</summary>
+
+P2 (0.7) is below Pv (0.85), so **flashing**.
+</details>
+
+## Key takeaways
+
+- Cavitation: bubbles form and collapse, causing pitting and noise.
+- Flashing: bubbles form and stay, causing erosion.
+- Hot liquid plus a large ΔP means checking σ and FL, and choosing the right trim early.

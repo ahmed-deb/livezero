@@ -1,0 +1,70 @@
+---
+title: 'HART commands and data frames'
+module: '07-hart-field'
+order: 2
+summary: 'Read a HART frame byte by byte, and know which commands you will actually use.'
+minutes: 14
+objectives:
+  - 'Name the fields of a HART frame'
+  - 'Verify a checksum'
+  - 'Know the universal and common-practice commands'
+---
+
+import HartFrameLab from '@/components/labs/HartFrameLab';
+
+Every HART message has the same structure:
+
+| Field | Size | Purpose |
+| --- | --- | --- |
+| Preamble | 5–20 × `FF` | Lets the receiving modem lock on |
+| Delimiter | 1 | Frame type: short/long address, master→device or device→master |
+| Address | 1 (short) or 5 (long) | Which device (polling address, or unique ID) |
+| Command | 1 | What to do |
+| Byte count | 1 | How many bytes follow |
+| Status | 2 (replies only) | Response code + device status bits |
+| Data | 0–n | Values, as integers or IEEE-754 floats |
+| Checksum | 1 | XOR of all bytes from delimiter to last data byte |
+
+## Try it yourself
+
+<HartFrameLab client:visible />
+
+## Commands you'll use
+
+**Universal commands** (every HART device supports them):
+
+| # | Command |
+| --- | --- |
+| 0 | Read unique identifier (manufacturer, device type, ID) |
+| 1 | Read primary variable (PV) with units |
+| 2 | Read loop current and % of range |
+| 3 | Read loop current and up to four dynamic variables (PV, SV, TV, QV) |
+| 6 | Write polling address |
+| 15 | Read device information (range, damping, transfer function) |
+
+**Common-practice commands** (most devices):
+
+| # | Command |
+| --- | --- |
+| 35 | Write range values (LRV/URV), i.e. re-ranging |
+| 40 | Enter/exit fixed current mode (loop test) |
+| 43 | Set PV zero |
+| 45 / 46 | Trim loop current zero / gain (D/A trim) |
+
+**Device-specific commands** cover everything else (sensor trim, diagnostics…). That's why your host needs the device's **DD** (Device Description) or **DTM** to use all the features.
+
+## Device status byte
+
+Check the status bits in every reply. They report things like **"Device malfunction"**, **"Configuration changed"**, **"PV out of limits"**, **"Loop current fixed"** and **"More status available"**. A device that says "more status available" has diagnostics waiting: read them with command 48.
+
+<details>
+<summary>A device replies to command 1 with units code 7 and data bytes 40 C8 00 00. What is the PV?</summary>
+
+Code 7 = bar. 0x40C80000 as an IEEE float = **6.25**. So **6.25 bar**.
+</details>
+
+## Key takeaways
+
+- Preamble → delimiter → address → command → byte count → (status) → data → checksum.
+- Command 1 reads the PV; 3 reads all dynamic variables; 40 is the loop test.
+- Status bits are diagnostics, so read them.

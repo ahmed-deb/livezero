@@ -1,0 +1,53 @@
+---
+title: 'PACTware, loop checks and field practice'
+module: '07-hart-field'
+order: 4
+summary: 'Configure devices from a laptop, prove loops during commissioning, and keep good records.'
+minutes: 15
+objectives:
+  - 'Set up PACTware with a HART modem and a DTM'
+  - 'Perform a loop check with fixed-current mode'
+  - 'Know what belongs in calibration and loop-check records'
+---
+
+import LoopCheckLab from '@/components/labs/LoopCheckLab';
+
+## PACTware in five steps
+
+**PACTware** is a free, vendor-independent FDT (Field Device Tool) frame application. It runs **DTMs** (Device Type Managers): software "drivers" from each manufacturer that show the device's full configuration and diagnostics.
+
+1. **Install** PACTware and the **HART communication DTM** for your modem (USB or Bluetooth HART modem).
+2. **Install the device DTMs** from the manufacturers (or a DTM library).
+3. Connect the modem **across the 250 Ω resistor or the transmitter terminals**.
+4. In the project tree: add the **communication DTM**, then right-click → *Topology scan* to find the device (or add its DTM manually).
+5. **Connect**, then *Upload from device*. You can now read and change the configuration, run trims, and view diagnostics. Save the project as a record.
+
+Handheld communicators do the same job using **DDs** (Device Descriptions). Asset-management systems connected to the DCS can do it remotely.
+
+## Try it yourself: loop check
+
+<LoopCheckLab client:visible />
+
+## Commissioning sequence for a transmitter
+
+1. **Mechanical check:** correct tag, model and range (match the nameplate to the datasheet), installation per the hook-up drawing, impulse lines tight and sloped.
+2. **Electrical check:** cable, gland, shield, terminations per the loop diagram; insulation test **with the transmitter disconnected**.
+3. **Configuration:** tag, range, units, damping, transfer function, alarm (failure) direction. Upload and save.
+4. **Loop check:** 4–8–12–16–20 mA with fixed-current mode, confirmed on the DCS (as above). Also check alarms and trips at their setpoints.
+5. **Process check:** with the process live, compare with local gauges or lab values.
+6. **Sign-off:** loop-check sheet signed by the instrument technician and the operations or DCS engineer.
+
+## Good records
+
+- **Calibration certificate:** as-found, as-left, reference standard and its certificate, date, tolerance, technician (Lesson 2.3).
+- **Configuration backup:** the PACTware or DTM file.
+- **Loop-check sheet:** each point, alarms and trips tested, punch items.
+- **Instrument index and datasheet updated** if anything changed: range, location, model.
+
+Good records turn the next technician's two-hour job into a ten-minute one. In audits and incident investigations, records are often the first thing requested.
+
+## Key takeaways
+
+- PACTware + HART modem + DTM gives you full access to any smart device.
+- A loop check proves the whole path from the transmitter to the DCS screen.
+- Always exit fixed-current mode, and always document.

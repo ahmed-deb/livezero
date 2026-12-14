@@ -1,0 +1,67 @@
+---
+title: 'Hydrostatic (DP) level'
+module: '05-level'
+order: 1
+summary: 'Level from pressure: open tanks, closed tanks, dry legs, wet legs, and the effect of density.'
+minutes: 16
+objectives:
+  - 'Calculate the LRV and URV of a DP level transmitter'
+  - 'Explain zero suppression and zero elevation'
+  - 'Choose between dry and wet legs'
+  - 'Predict the error from a density change'
+---
+
+import HydrostaticLab from '@/components/labs/HydrostaticLab';
+
+A liquid column of height h presses down with:
+
+```text
+P = ρ · g · h        →        h = P / (ρ · g)
+```
+
+Measure the pressure at the bottom of a tank and you know the level, **if you know the density**.
+
+## Open and closed tanks
+
+- **Open (vented) tank:** the top of the liquid is at atmosphere, so a **gauge pressure** transmitter at the bottom is enough.
+- **Closed (pressurised) tank:** the vapour pressure pushes down too. Use a **DP transmitter** with the LO side connected to the vapour space, so the vapour pressure cancels.
+
+## Dry leg vs wet leg
+
+The LO impulse line on a closed tank can be:
+
+- **Dry:** filled with the vapour or gas. Fine if the vapour doesn't condense.
+- **Wet:** deliberately filled with liquid, when condensation is unavoidable (steam drums, condensers, hydrocarbons that condense). The wet leg gives a constant, known column, at the price of a **negative LRV**.
+
+## Try it yourself
+
+<HydrostaticLab client:visible />
+
+## Calculating the range
+
+Example: closed tank, 0–5 m span, water, transmitter level with the HI tap, **wet leg** 6 m high (filled with water).
+
+```text
+LRV (level = 0)  = 0          − 1000·9.81·6 / 100 = −588 mbar
+URV (level = 5 m) = 1000·9.81·5 / 100 − 588      = −98 mbar
+```
+
+So the range is **−588 to −98 mbar**. Both values are negative, which is correct.
+
+If the transmitter is **below** the HI tap, the HI impulse line adds a constant column: **zero suppression** (LRV moves up).
+
+## Density matters
+
+A DP level transmitter calibrated for water (1000 kg/m³) on a tank of 800 kg/m³ oil reads **20 % low**. Hot water is lighter than cold. Density compensation (a second transmitter, or a temperature correction in the DCS), or a radar gauge, solves this.
+
+<details>
+<summary>Open tank, 0–4 m, liquid ρ = 850 kg/m³, transmitter 0.5 m below the tap. What are LRV and URV?</summary>
+
+LRV = 850 × 9.81 × 0.5 / 100 = **41.7 mbar**. URV = 850 × 9.81 × 4.5 / 100 = **375.4 mbar**.
+</details>
+
+## Key takeaways
+
+- h = P/(ρg): density is part of the calibration.
+- Closed tank → DP, with the LO side to the vapour space.
+- Wet leg → negative LRV (elevation); transmitter below the tap → positive LRV (suppression).

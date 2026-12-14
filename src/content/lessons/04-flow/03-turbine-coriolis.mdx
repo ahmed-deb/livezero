@@ -1,0 +1,66 @@
+---
+title: 'Turbine, Coriolis and choosing a flowmeter'
+module: '04-flow'
+order: 3
+summary: 'Two very different meters, and a practical guide to picking the right technology.'
+minutes: 15
+objectives:
+  - 'Explain how a turbine meter and a Coriolis meter work'
+  - 'Use a K-factor'
+  - 'Calibrate a flowmeter and check its linearity'
+  - 'Choose a flowmeter for a service'
+---
+
+import MeterLab from '@/components/labs/MeterLab';
+
+## Turbine meters
+
+A rotor spins in the flow; each blade passing a magnetic pick-up gives one pulse. Every pulse is a fixed volume, given by the **K-factor** (pulses per litre or per m³):
+
+```text
+Q = f / K          total volume = pulse count / K
+```
+
+Very accurate and repeatable in their linear range, so they're used for custody transfer of refined products. Weaknesses: moving parts (bearings wear), sensitivity to viscosity, a minimum flow, and the need for a strainer.
+
+## Coriolis meters
+
+One or two tubes vibrate at their natural frequency. When fluid flows, the **Coriolis force** twists the tubes slightly, so the inlet and outlet ends move out of step. That **time lag is proportional to mass flow**. The vibration frequency itself depends on the mass in the tubes, which gives **density**.
+
+One instrument gives mass flow, density, temperature, and calculated volume flow. It's highly accurate and unaffected by viscosity or profile. Limits are cost, size (rarely above about 12″), pressure drop, and gas bubbles in liquid.
+
+## Try it yourself
+
+<MeterLab client:visible />
+
+## Calibration and checks
+
+- **Turbines and Coriolis meters** are calibrated on a flow rig or with a **prover** (a known volume) to determine the K-factor or meter factor across the flow range. A calibration report shows error vs flow rate, which is the linearity.
+- **Coriolis zero:** with the meter full and flow **truly stopped** (block valves closed, no gas), perform a zero adjustment. A zero offset affects low flows the most.
+- **Verification:** modern meters have built-in diagnostics (tube health, coil resistance) to check the meter without removing it.
+
+## Choosing a flowmeter
+
+| Service | Good choices |
+| --- | --- |
+| Clean water, large pipes | Magnetic (conductive liquids only), ultrasonic, DP |
+| Steam | Vortex, DP (orifice or Venturi) |
+| Natural gas, custody transfer | Ultrasonic (multi-path), turbine |
+| Crude oil, products, custody | Coriolis, turbine, positive displacement |
+| Viscous liquids | Coriolis, positive displacement |
+| Slurries | Magnetic |
+| Cheap, simple, any fluid | DP orifice |
+
+Always also check: accuracy needed, turndown, pressure loss allowed, straight run available, maintenance, and cost of ownership.
+
+<details>
+<summary>A turbine meter has K = 20 pulses/L and outputs 250 Hz. What is the flow?</summary>
+
+250 / 20 = 12.5 L/s = **45 m³/h**.
+</details>
+
+## Key takeaways
+
+- Turbine: pulses ∝ volume; watch the K-factor at low flow.
+- Coriolis: time lag ∝ mass flow, frequency ∝ density.
+- There is no universal flowmeter. Match the meter to the fluid and the job.

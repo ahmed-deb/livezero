@@ -1,0 +1,94 @@
+---
+title: 'Absolute, gauge and vacuum'
+module: '02-pressure'
+order: 1
+summary: 'One pressure, three ways to read it. Learn which reference an instrument uses and why it matters.'
+minutes: 12
+objectives:
+  - 'Tell absolute, gauge, differential and vacuum pressure apart'
+  - 'Convert between bar(a) and bar(g) at any site'
+  - 'Convert between bar, kPa, psi and kg/cm²'
+  - 'Choose the right reference for a measurement'
+---
+
+import PressureReferenceLab from '@/components/labs/PressureReferenceLab';
+
+Pressure is **force per unit area**: p = F / A. In a plant it pushes on diaphragms, Bourdon tubes, valve plugs and vessel walls, and it is the most common process measurement after temperature.
+
+But a pressure number is meaningless until you know **what it is measured from**.
+
+## Three references
+
+- **Absolute pressure**, written **bar(a)** or **bara** (psia in imperial units), is measured from a perfect vacuum. It can never be negative.
+- **Gauge pressure**, written **bar(g)** or **barg** (psig), is measured from the **local atmosphere**. Most plant gauges and transmitters read gauge. It is negative under vacuum.
+- **Differential pressure**, written **bar(d)** or just **DP**, is the difference between two process pressures. It is used for flow (across an orifice), level (bottom minus top of a tank) and filter condition.
+
+```text
+P(gauge) = P(absolute) − P(atmosphere)
+```
+
+**Vacuum** is just pressure below atmosphere. It is often given as a positive number ("0.8 bar vacuum"), which means the same as −0.8 bar(g).
+
+## Try it yourself
+
+<PressureReferenceLab client:visible />
+
+**Things to try:**
+
+1. Lower the process pressure until it crosses the atmosphere line. The normal gauge stops at 0, while the compound gauge keeps reading.
+2. Set the process to **3.0 bar(a)**, then move the site altitude from 0 to 2000 m. The absolute reading doesn't change, but the gauge reading does.
+3. Switch the units and remember the main conversions below.
+
+## Units you will meet in the field
+
+| | bar | kPa | psi | kg/cm² | m H₂O |
+| --- | --- | --- | --- | --- | --- |
+| 1 bar | 1 | 100 | 14.50 | 1.020 | 10.20 |
+| 1 psi | 0.0689 | 6.895 | 1 | 0.0703 | 0.703 |
+| 1 kg/cm² | 0.981 | 98.07 | 14.22 | 1 | 10.00 |
+
+Iraqi plants use a mix: European and Russian-supplied equipment is usually in **bar** or **kg/cm²**, while American-supplied equipment is often in **psi**. Always check the unit on the datasheet and the nameplate.
+
+## Pressure from a liquid column
+
+A column of liquid presses on whatever is under it:
+
+```text
+p = ρ × g × h
+```
+
+**10 m of water ≈ 0.98 bar.** This is why a transmitter mounted 5 m below its tapping, with the impulse line full of water, reads about 0.5 bar too high. It's also the basis of hydrostatic level measurement in Module 5.
+
+## Which reference should you use?
+
+| Use | Reference | Why |
+| --- | --- | --- |
+| Pump discharge, vessel pressure | Gauge | What matters is the force on the equipment compared with outside |
+| Vacuum distillation, condensers | Absolute | The process depends on how close to a true vacuum it is |
+| Gas flow compensation, density | Absolute | The gas laws use absolute pressure |
+| Flow across an orifice, level, filter ΔP | Differential | You need the difference, not either pressure on its own |
+
+<details>
+<summary>A gauge reads 6 bar(g) at a site where atmospheric pressure is 1.01 bar(a). What is the absolute pressure?</summary>
+
+6 + 1.01 = **7.01 bar(a)**
+</details>
+
+<details>
+<summary>A condenser runs at 0.1 bar(a). What does a compound gauge show?</summary>
+
+0.1 − 1.01 = **−0.91 bar(g)**, or 0.91 bar of vacuum.
+</details>
+
+<details>
+<summary>Convert 150 psi to bar.</summary>
+
+150 × 0.0689 ≈ **10.3 bar**
+</details>
+
+## Key takeaways
+
+- Always write **(a)**, **(g)** or **(d)** after a pressure. "5 bar" on its own is ambiguous.
+- Gauge = absolute − atmosphere, and the atmosphere changes with altitude and weather.
+- Vacuum is negative gauge pressure, and a normal gauge cannot show it.
+- **1 bar = 100 kPa ≈ 14.5 psi ≈ 1.02 kg/cm² ≈ 10.2 m of water.**

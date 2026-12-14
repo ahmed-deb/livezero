@@ -1,0 +1,64 @@
+---
+title: 'Thermocouples and cold-junction compensation'
+module: '03-temperature'
+order: 2
+summary: 'Two metals, two junctions, one tiny voltage. Learn where the cold junction really is.'
+minutes: 15
+objectives:
+  - 'Explain the Seebeck effect and why a thermocouple measures a difference'
+  - 'Explain cold-junction compensation'
+  - 'Choose the right extension cable and avoid the classic copper-cable mistake'
+---
+
+import ThermocoupleLab from '@/components/labs/ThermocoupleLab';
+
+Join two different metals at one end, heat that end, and a small voltage appears at the other end. This is the **Seebeck effect**. For type K (Nickel-Chromium / Nickel-Aluminium) it is about **41 µV per °C**.
+
+## The thing everyone forgets
+
+A thermocouple doesn't measure *a* temperature. It measures the **difference** between:
+
+- the **hot junction** (in the process), and
+- the **cold (reference) junction**: the point where the thermocouple metals meet the copper of the instrument terminals.
+
+```text
+emf = E(T_hot) − E(T_cold)
+```
+
+The NIST tables give E(T) for a cold junction at **0 °C**. Your transmitter's terminals are at 25 °C or 40 °C, not 0 °C. So the transmitter measures its terminal temperature (with a small built-in sensor) and **adds back** E(T_cold). That is **cold-junction compensation (CJC)**.
+
+## Try it yourself
+
+<ThermocoupleLab client:visible />
+
+## Extension and compensating cable
+
+Between the sensor head and a remote transmitter, you must use cable made of the **same (or matched) thermocouple alloys**. If you use ordinary copper, the cold junction moves to the head, which may be at 80 °C, while the transmitter is compensating for 25 °C.
+
+Cables are colour-coded. Under IEC 60584-3, **type K is green (+) / white (−)** and **type J is black (+) / white (−)**. US (ANSI) colours are different: type K is yellow/red. Check which standard your plant follows, and never mix them up.
+
+## Common types
+
+| Type | Metals | Range (typical) | Notes |
+| --- | --- | --- | --- |
+| **K** | NiCr / NiAl | −200 to 1200 °C | General purpose, most common |
+| **J** | Fe / CuNi | −40 to 750 °C | Iron leg rusts in moisture |
+| **T** | Cu / CuNi | −200 to 350 °C | Good at low temperature |
+| **N** | NiCrSi / NiSi | −200 to 1250 °C | More stable than K at high temperature |
+| **R, S** | Pt-Rh / Pt | 0 to 1600 °C | Expensive, accurate, for furnaces |
+
+## Failure behaviour
+
+Thermocouples fail by **opening** (burnout). Transmitters detect an open circuit and drive the output to a configured failure value, usually **upscale** (≥ 21 mA) for overheat protection, so that a broken thermocouple doesn't hide a real high temperature.
+
+<details>
+<summary>A type K transmitter in a 35 °C panel has CJC disabled by mistake. The process is at 500 °C. Roughly what does it read?</summary>
+
+It's low by about the panel temperature: roughly **465 °C**.
+</details>
+
+## Key takeaways
+
+- A thermocouple measures a temperature **difference**.
+- CJC adds back the cold-junction emf, so the transmitter must be where the thermocouple metals end.
+- Use matched extension cable with the correct colour code, never plain copper.

@@ -1,0 +1,53 @@
+---
+title: 'Troubleshooting instrument loops'
+module: '07-hart-field'
+order: 3
+summary: 'A systematic way to find the fault, practised on five real-world cases.'
+minutes: 20
+objectives:
+  - 'Follow a systematic troubleshooting sequence'
+  - 'Use the mA value to split the loop in half'
+  - 'Recognise the signatures of common faults'
+---
+
+import TroubleshootLab from '@/components/labs/TroubleshootLab';
+
+Most loop problems can be found in minutes with the right **order of checks**. The key idea: **split the problem in half**. Is it the process, the instrument, the wiring, or the control system?
+
+## A systematic sequence
+
+1. **Talk to the operator.** What changed, and since when? Did other loops change too?
+2. **Read the DCS:** value, alarms, BAD/quality flags, trend history.
+3. **Measure the loop current** at the transmitter (clamp meter, or across the TEST terminals). This splits the loop:
+   - Current correct, but DCS wrong → **wiring, DCS card or configuration**.
+   - Current wrong → **transmitter or process**.
+4. **Check the voltage** at the transmitter terminals (Lesson 0.3).
+5. **Connect HART:** PV, device status, configuration (range, units, transfer function, damping).
+6. **Check the process side:** impulse lines, manifold, legs, seals, a reference gauge.
+7. **Fix, test, document**, and inform the operator.
+
+## Fault signatures
+
+| What you see | Likely cause |
+| --- | --- |
+| 0 mA / BAD | Open loop: fuse, broken wire, loose terminal, no supply |
+| ≤ 3.6 mA or ≥ 21 mA | Transmitter reports its own failure (NAMUR NE 43). Read the HART status |
+| Stuck at one value | Fixed-current mode left on, frozen input, blocked impulse line, clipped by low loop voltage |
+| Constant offset | Zero shift, head effect, seal temperature |
+| Error grows with reading | Span or range mismatch between transmitter and DCS |
+| Wrong in the middle only | Square-root error (flow), or non-linearity |
+| Noisy or jumping | Pulsation, trapped gas, bad shield/earth, damping set to zero |
+
+## Try it yourself
+
+<TroubleshootLab client:visible />
+
+## Safety first
+
+Before you touch anything: get a **work permit**, tell the operator, and check whether the loop is part of an **interlock or SIS**. A loop disconnected for testing can trip a unit. If it can, it must be **bypassed under permit**, and the bypass removed afterwards (Lesson 1.3). In hazardous areas, use only certified test equipment, and follow your site's rules for opening junction boxes.
+
+## Key takeaways
+
+- Measure the mA first. It tells you which half of the loop the fault is in.
+- Read the device status: smart transmitters often tell you what's wrong.
+- Permit, inform, check interlocks, then test.

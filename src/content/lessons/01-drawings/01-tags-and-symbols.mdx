@@ -1,0 +1,91 @@
+---
+title: 'Instrument tags and symbols'
+module: '01-drawings'
+order: 1
+summary: 'Decode any ISA tag, read the bubble on a P&ID, and understand the KKS codes used in power plants.'
+minutes: 15
+objectives:
+  - 'Decode an ISA-5.1 tag letter by letter'
+  - 'Tell from the symbol where an instrument is and what kind it is'
+  - 'Read a KKS code from a power plant'
+---
+
+import TagDecoderLab from '@/components/labs/TagDecoderLab';
+
+A **P&ID** (Piping & Instrumentation Diagram) is the map of the plant. Every instrument on it carries a **tag**: a short code that tells you what it measures, what it does, and which loop it belongs to. Learn to read tags and you can read any P&ID.
+
+## The ISA-5.1 tag
+
+```text
+P  D  I  C  -  205
+│  │  │  │     └── loop number (shared by every device in the loop)
+│  │  │  └──────── succeeding letter: C = controller
+│  │  └─────────── succeeding letter: I = indicator
+│  └────────────── modifier: D = differential
+└───────────────── first letter: P = pressure
+```
+
+**Rule 1:** the first letter is always the *measured variable* (P, T, F, L…), never the device type. A temperature control valve is **TV**, not "CV".
+
+**Rule 2:** following letters describe the *function*, in a fixed order: readouts first (I, R), then outputs (C, T, S, V…).
+
+**Rule 3:** one loop, one number. FE-101 (orifice) → FT-101 (transmitter) → FIC-101 (controller) → FY-101 (I/P converter) → FV-101 (valve).
+
+## The most common letters
+
+| First letter | | Succeeding | |
+| --- | --- | --- | --- |
+| **F** | Flow | **T** | Transmitter |
+| **L** | Level | **I** | Indicator |
+| **P** | Pressure | **C** | Controller |
+| **T** | Temperature | **V** | Valve |
+| **A** | Analysis | **E** | Primary element (sensor) |
+| **Z** | Position | **S** | Switch (or **safety** in PSV) |
+| **H** | Hand | **A** | Alarm (with **H**/**L**, **HH**/**LL**) |
+
+## Try it yourself
+
+<TagDecoderLab client:visible />
+
+## The bubble (balloon)
+
+The shape and line inside the symbol tell you **where** the device is and **what kind** of device it is:
+
+- **No line:** field mounted. You go to the plant to find it.
+- **One solid line:** in the control room, accessible to the operator.
+- **Two lines:** on a local panel near the equipment.
+- **Dashed line:** behind a panel or inside a cabinet.
+- **Circle:** a discrete instrument. **Circle in a square:** a DCS function. **Hexagon:** a computer function. **Diamond in a square:** PLC logic.
+
+## KKS: the power plant system
+
+Power stations, especially Siemens- and European-built ones like many in Iraq, use **KKS** (Kraftwerk-Kennzeichensystem) instead of, or alongside, ISA. A KKS code reads from the general to the specific:
+
+```text
+1  LAB  10  CP  001
+│   │   │   │   └── counter (component number)
+│   │   │   └────── component code: CP = pressure measurement circuit
+│   │   └────────── subsystem number
+│   └────────────── system: LAB = feedwater piping
+└────────────────── unit (plant unit 1)
+```
+
+Common system letters: **L** = steam/water cycle (LAB feedwater, LBA main steam), **M** = generator and turbine (MAA HP turbine), **H** = boiler. Common measurement codes: **CP** pressure, **CT** temperature, **CF** flow, **CL** level. Your site will have a KKS key document: ask for it on your first day.
+
+<details>
+<summary>Decode TIC-220.</summary>
+
+Temperature indicating controller, loop 220.
+</details>
+
+<details>
+<summary>What is the difference between LSH and LAH?</summary>
+
+LSH is a level **switch** high: a device (or logic) that changes state and can act, for example tripping something. LAH is a level **alarm** high: it tells the operator.
+</details>
+
+## Key takeaways
+
+- First letter = measured variable. Following letters = function. Number = loop.
+- The symbol shows location (the line) and device type (the shape).
+- In power plants, learn KKS: system → subsystem → component.

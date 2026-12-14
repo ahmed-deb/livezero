@@ -1,0 +1,64 @@
+---
+title: 'Actuators, positioners, fail-safe and PSVs'
+module: '06-valves'
+order: 4
+summary: 'What moves the valve, which way it fails, and the safety valve that needs no power at all.'
+minutes: 16
+objectives:
+  - 'Compare diaphragm and piston actuators'
+  - 'Explain what a positioner does'
+  - 'Choose fail-open or fail-closed for a service'
+  - 'Describe how a spring-loaded PSV works'
+---
+
+import ActuatorLab from '@/components/labs/ActuatorLab';
+
+## Actuators
+
+- **Spring-and-diaphragm (pneumatic):** air pushes a rubber diaphragm against a spring. It's simple and reliable, and the spring gives a natural **fail-safe** position. It is the standard for globe control valves.
+- **Piston (pneumatic):** higher pressure and force, and longer strokes. Double-acting pistons need a spring or an air reservoir for fail-safe.
+- **Electric:** a motor and gearbox. No air needed, but slower, and fail-safe requires a spring-return or battery.
+- **Hydraulic:** very high force, for large valves and turbines.
+
+## Positioner
+
+A **positioner** is a small controller mounted on the valve. It compares the 4–20 mA command with the **actual stem position** (from a feedback linkage or sensor) and adjusts the air until they match. It overcomes friction, process forces and hysteresis. **Smart (digital) positioners** also run diagnostics (valve signature, friction, travel deviation) and talk HART.
+
+An **I/P converter** is the simpler alternative: current in, 0.2–1.0 bar air out, with no position feedback.
+
+## Try it yourself
+
+<ActuatorLab client:visible />
+
+## Fail-safe action
+
+Ask: **"If air or power is lost, which position is safe?"**
+
+- **Fail closed (FC, air-to-open):** fuel, feed to tanks, steam heating.
+- **Fail open (FO, air-to-close):** cooling, anti-surge recycle, pressure relief paths.
+- **Fail last (FL / fail-in-place):** rare; uses lock-up valves.
+
+The fail action is marked on the P&ID (FC/FO under the valve), on the valve datasheet, and should be tested at commissioning.
+
+## Pressure safety valves (PSV)
+
+A **PSV** is the last line of defence against overpressure. It needs **no power and no signal**: a spring holds the disc on its nozzle.
+
+- When pressure × disc area exceeds the spring force, the disc lifts. That is the **set pressure**.
+- A **huddling chamber** makes it pop open fully (**pop action**) with a small **overpressure** (often 10 %).
+- It reseats at a lower pressure: the **blowdown** (often 5–10 % below set).
+- **Conventional** PSVs are affected by back pressure; **balanced bellows** types compensate for it; **pilot-operated** PSVs give tight shut-off close to set pressure.
+
+PSVs are bench-tested regularly (set pressure, seat tightness), and their isolation valves are locked open (car-sealed open, CSO). They are sized to API 520 and installed to API 520 part II, and their tag letters are **PSV** (Lesson 1.1).
+
+<details>
+<summary>A PSV is set at 10 barg with 10 % overpressure and 7 % blowdown. When is it fully open, and when does it reseat?</summary>
+
+Fully open by **11 barg**; reseats at about **9.3 barg**.
+</details>
+
+## Key takeaways
+
+- The positioner makes the valve go exactly where the controller asks.
+- The fail position must be the safe position: FC or FO, decided by process safety.
+- A PSV works with nothing but a spring and the process pressure itself.

@@ -1,0 +1,56 @@
+---
+title: 'Thermowells, transmitters and datasheets'
+module: '03-temperature'
+order: 3
+summary: 'Protect the sensor without making it slow, choose a transmitter, and specify the whole assembly.'
+minutes: 15
+objectives:
+  - 'Explain what a thermowell does and what it costs in response time'
+  - 'Know why wake frequency calculations are required'
+  - 'Choose a temperature transmitter and fill in a datasheet'
+---
+
+import ResponseLab from '@/components/labs/ResponseLab';
+
+A **thermowell** is a closed-end tube welded, threaded or flanged into the process. The sensor goes inside it. The thermowell takes the pressure, flow and corrosion, and lets you **replace the sensor without shutting down** the process.
+
+## Try it yourself
+
+<ResponseLab client:visible />
+
+## Thermowell design
+
+- **Shapes:** straight, **tapered** (stiffer and faster), or stepped.
+- **Connections:** threaded (low pressure), **flanged** (most process plants), welded (high pressure and temperature, e.g. power plants).
+- **Immersion length:** the tip should be well inside the flow, often in the middle third of the pipe. A common rule of thumb is at least **10 × the well's diameter** of immersion, to avoid heat conducting along the well from outside.
+- **Material:** usually 316 stainless, or matched to the pipe spec. Bar-stock (drilled from solid) for high pressure.
+
+## Wake frequency: why thermowells break
+
+Fluid flowing past a cylinder sheds **vortices** alternately from each side. They push the thermowell back and forth at the **wake (shedding) frequency**, which rises with velocity. If it gets close to the thermowell's **natural frequency**, the well resonates and can snap off and travel down the pipe.
+
+The standard calculation is **ASME PTC 19.3 TW**. It checks the frequency ratio, the stresses and the pressure rating for the highest flow velocity. Shorter, thicker, tapered wells are safer, and the calculation is required for most gas and steam services. Never "just make it longer" without redoing it.
+
+## Temperature transmitters
+
+- **Head-mounted:** inside the sensor's connection head. Short leads, so 2-wire RTD wiring becomes acceptable.
+- **Rail-mounted:** in a cabinet, with a long sensor cable (use 3- or 4-wire, or TC extension cable).
+- **Field-mounted with display:** separate housing near the sensor.
+
+Configure: sensor type (Pt100 / K / J…), wiring (2/3/4-wire), CJC (internal or fixed), range (LRV/URV), units, damping, and failure mode (upscale or downscale). Many transmitters accept **dual sensors** and switch over automatically if one fails.
+
+## The datasheet
+
+Tag, service, process fluid, normal/max temperature and pressure, flow velocity (for the wake calculation), pipe size, sensor type and class, wiring, thermowell material/connection/insertion length/shape, transmitter output, hazardous-area rating, range, and failure mode.
+
+<details>
+<summary>An operator complains a temperature controller oscillates slowly. The sensor was recently replaced. What would you check first?</summary>
+
+Whether the new sensor is the correct length and actually **touches the bottom** of the thermowell. An air gap can make the response many times slower.
+</details>
+
+## Key takeaways
+
+- A thermowell protects the sensor but slows it down; keep sensor and well in good contact.
+- Wake frequency (ASME PTC 19.3 TW) decides whether a thermowell survives.
+- Configure the transmitter to match the sensor: type, wiring, CJC, failure mode.

@@ -1,0 +1,33 @@
+---
+/**
+ * LiveZero logo: a "0" with a live signal pulse running through it.
+ * The pulse sits at the 4 mA "live zero" height rather than at the bottom.
+ */
+interface Props {
+  size?: number;
+  wordmark?: boolean;
+  dark?: boolean; // true when placed on a navy background
+}
+const { size = 32, wordmark = true, dark = false } = Astro.props;
+const ink = dark ? '#FFFFFF' : '#1A2E40';
+---
+
+<span class="inline-flex items-center gap-2.5">
+  <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+    <ellipse cx="20" cy="20" rx="12" ry="16" fill="none" stroke={ink} stroke-width="4"></ellipse>
+    <polyline
+      points="2,24 12,24 15,24 18,12 22,32 25,22 28,24 38,24"
+      fill="none"
+      stroke="#1ABC9C"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"></polyline>
+  </svg>
+  {
+    wordmark && (
+      <span class="text-xl font-bold tracking-tight" style={`color:${ink}`}>
+        Live<span class="text-live">Zero</span>
+      </span>
+    )
+  }
+</span>

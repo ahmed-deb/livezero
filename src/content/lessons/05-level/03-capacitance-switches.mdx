@@ -1,0 +1,61 @@
+---
+title: 'Capacitance, switches, standpipes and datasheets'
+module: '05-level'
+order: 3
+summary: 'The rest of the level toolbox: capacitance probes, point-level switches, gauge glasses and bridles.'
+minutes: 12
+objectives:
+  - 'Explain how capacitance level works and when it fails'
+  - 'Choose a point-level switch'
+  - 'Know what standpipes and bridles are for'
+  - 'Complete a level instrument datasheet'
+---
+
+## Capacitance level
+
+A probe and the tank wall form a **capacitor**. Air has a relative permittivity (εr) of 1, while liquids are higher: oil around 2–4, water about 80. As the level rises, more of the probe is covered and the capacitance increases:
+
+```text
+C ≈ C₀ + k · (εr − 1) · h
+```
+
+- **Non-conductive liquids** (oils): simple bare probe, but calibrate for the product's εr.
+- **Conductive liquids** (water): use an **insulated** (PTFE-coated) probe; the liquid becomes the outer plate.
+- Problems: **coating** (sticky products build up and read high), **changing εr** (different products), foam.
+
+## Point-level switches
+
+| Switch | Principle | Good for |
+| --- | --- | --- |
+| **Vibrating fork (tuning fork)** | Fork frequency changes when covered | Most liquids, high/low alarms, pump protection. Very common |
+| **Float switch** | Float moves a magnet / microswitch | Clean liquids, simple duty |
+| **Conductivity probe** | Current flows through a conductive liquid | Water, simple pump control |
+| **Capacitance switch** | Capacitance step when covered | Powders, granules, interfaces |
+| **Radar / ultrasonic gap** | Signal passes or is blocked | Hygienic, non-intrusive |
+
+For safety trips (LSHH, LSLL), switches are usually **separate** from the continuous transmitter, and often fail-safe wired (Lesson 1.3).
+
+## Standpipes, bridles and gauge glasses
+
+- A **bridle** (standpipe) is a vertical pipe outside the vessel, connected top and bottom. Several instruments can mount on it (DP transmitter, displacer, GWR, gauge glass), and it can be isolated for maintenance without opening the vessel.
+- **Gauge glasses (LG):** reflex or transparent glass, for local reading and for **cross-checking** transmitters.
+- **Magnetic level gauges:** a float with a magnet moves flags on the outside. Safer than glass for hazardous fluids.
+- **Displacers:** the buoyancy force on a heavy body changes with level. Still common in older refinery and gas plants, and on interfaces.
+
+Remember: the liquid in a bridle can be **colder** (and denser) than in the vessel, which causes an error in level and interface readings. Insulate or trace it.
+
+## Datasheet essentials
+
+Tag and service, vessel type/size/pressure/temperature, process fluid and density (or εr for capacitance/radar), range and nozzle positions, foam/turbulence/vapour/coating, wetted materials, process connection, output and diagnostics, hazardous-area rating, and **failure mode** for switches.
+
+<details>
+<summary>A capacitance transmitter on a heavy fuel oil tank slowly reads higher and higher, even when the tank is emptied. What's happening?</summary>
+
+**Product coating** on the probe. The coating adds capacitance as if the probe were still covered. Clean the probe, or choose a coating-tolerant technology (radar, or an active-shield capacitance probe).
+</details>
+
+## Key takeaways
+
+- Capacitance: C rises with level × (εr − 1); watch for coating.
+- Vibrating forks are the default for point-level switching.
+- Bridles let you maintain level instruments without opening the vessel, but watch temperature effects.

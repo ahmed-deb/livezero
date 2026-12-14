@@ -1,0 +1,117 @@
+---
+title: 'Why does zero equal 4 mA?'
+module: '00-signals'
+order: 1
+summary: 'The idea behind the brand name: a zero that is still alive, and why it makes every loop in the plant safer.'
+minutes: 12
+objectives:
+  - 'Explain why process signals travel as current, not voltage'
+  - 'Convert any process value to mA and back for a given range'
+  - 'Give three reasons the zero is lifted to 4 mA'
+  - 'Recognise a broken loop and NAMUR NE 43 failure signals on a trend'
+---
+
+import LiveZeroLab from '@/components/labs/LiveZeroLab';
+
+A level transmitter on a tank in the field and the PLC in the control room can be **hundreds of metres apart**. The transmitter has to send one number, the level, down a pair of copper wires, through junction boxes and marshalling cabinets, past motors and VFDs, without losing accuracy.
+
+The industry's answer for decades has been a **4–20 mA current loop**.
+
+## Why current, not voltage?
+
+In a series loop, **the same current flows through every part of the circuit**. Long cables add resistance, and that resistance would drop part of a voltage signal before it reached the PLC. A current signal arrives unchanged, as long as the power supply has enough voltage to push it through. Current loops also pick up much less electrical noise than voltage signals.
+
+At the PLC, the current flows through a **250 Ω** sense resistor, which turns it back into a voltage the input card can read: 4–20 mA becomes **1–5 V** (V = I × R).
+
+## The scaling formula
+
+Every transmitter is calibrated to a range:
+
+- **LRV** (Lower Range Value): the process value that gives **4 mA** (0 %)
+- **URV** (Upper Range Value): the process value that gives **20 mA** (100 %)
+
+```text
+mA = 4 + 16 × (PV − LRV) / (URV − LRV)
+PV = LRV + (mA − 4) / 16 × (URV − LRV)
+```
+
+For our tank transmitter **LT-101**, calibrated **0–5 m**:
+
+| Level | % of span | Current | Voltage at PLC |
+| ----- | --------- | ------- | -------------- |
+| 0 m | 0 % | 4 mA | 1 V |
+| 1.25 m | 25 % | 8 mA | 2 V |
+| 2.5 m | 50 % | 12 mA | 3 V |
+| 3.75 m | 75 % | 16 mA | 4 V |
+| 5 m | 100 % | 20 mA | 5 V |
+
+Every 1 % of span is **0.16 mA**. Remember **4 / 8 / 12 / 16 / 20**; you will use it every day in the field.
+
+## Try it yourself
+
+<LiveZeroLab client:visible />
+
+**Things to try:**
+
+1. Set the level to exactly **0 m**. The loop current is still 4 mA, and the dots keep moving.
+2. Click **Wire break**. The PLC sees 0 mA and declares the signal **BAD**.
+3. Now switch the PLC to **0–20 mA** and break the wire again. Look at what the PLC shows compared with the actual level.
+4. Fill the tank above **5 m** (the URV). The transmitter saturates at 20.5 mA.
+5. Try **Fail low** and **Fail high** with both PLC settings.
+
+## Three reasons the zero is "live"
+
+### 1. Dead is not the same as zero
+
+With 0–20 mA, a broken wire, a blown fuse or a dead power supply all give **0 mA**, which is exactly the same as a real 0 % reading. The PLC cannot tell an empty tank from a cut cable.
+
+With 4–20 mA, a healthy loop **never** goes below about 3.8 mA. Anything near 0 mA can only mean something is wrong, so the system can alarm and the control logic can go to a safe state.
+
+### 2. The transmitter powers itself from the loop
+
+Most field transmitters are **2-wire (loop-powered)**: the same two wires carry both the power and the signal. The transmitter's electronics run on the current flowing through it, which is typically less than 3.5 mA. If 0 % meant 0 mA, there would be nothing left to power the transmitter at the bottom of its range. The 4 mA "floor" guarantees it always has power.
+
+### 3. Room to report failures
+
+The space between 0 and 4 mA (and above 20 mA) gives a smart transmitter a way to say **"I'm broken"**. The **NAMUR NE 43** recommendation defines the levels:
+
+| Current | Meaning |
+| ------- | ------- |
+| ≤ 3.6 mA | Failure (downscale) |
+| 3.8 – 4.0 mA | Under-range: valid, process below LRV |
+| 4 – 20 mA | Normal measurement |
+| 20 – 20.5 mA | Over-range: valid, process above URV |
+| ≥ 21 mA | Failure (upscale) |
+
+Whether a transmitter fails **low** or **high** is a configuration choice. Pick the direction that drives the process to its safe state. For example, a high-level alarm usually wants the transmitter to fail **high**, so a broken sensor trips the alarm instead of hiding a real overfill.
+
+## Field tip
+
+To check a loop without disconnecting anything, measure the **voltage across the 250 Ω resistor** (1–5 V), or use a **mA clamp meter** around one wire. On many transmitters you can also connect a multimeter across the **TEST** terminals, which reads the loop current without breaking the loop.
+
+## Quick check
+
+<details>
+<summary>A pressure transmitter is ranged 0–10 bar. What current does it send at 7.5 bar?</summary>
+
+4 + 16 × (7.5 / 10) = **16 mA**
+</details>
+
+<details>
+<summary>The PLC reads 10 mA from a 0–5 m level transmitter. What is the level?</summary>
+
+(10 − 4) / 16 × 5 = **1.875 m** (37.5 %)
+</details>
+
+<details>
+<summary>A 4–20 mA trend suddenly drops to 0 mA and stays there. Is the tank empty?</summary>
+
+**Almost certainly not.** 0 mA is below the live zero. Suspect an open loop: a broken wire, a loose terminal, a blown fuse or a failed power supply.
+</details>
+
+## Key takeaways
+
+- Current is used because it stays the same along the whole loop, regardless of cable length.
+- **4 mA = 0 %**, **20 mA = 100 %**, and each 1 % is 0.16 mA.
+- The live zero lets the system tell a **zero reading** from a **dead loop**, powers 2-wire transmitters, and leaves room for **failure signals**.
+- Below 3.6 mA or above 21 mA: don't trust the value. Go and check the loop.

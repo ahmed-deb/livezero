@@ -1,0 +1,65 @@
+---
+title: 'Gauges, switches and pulsation dampers'
+module: '02-pressure'
+order: 4
+summary: 'How each pressure device works, how a switch behaves around its setpoint, and why pulsation destroys both.'
+minutes: 15
+objectives:
+  - 'Explain how a Bourdon gauge, a switch and a transmitter sense pressure'
+  - 'Choose a gauge range and accuracy class'
+  - 'Set a switch setpoint and deadband'
+  - 'Use snubbers, dampers and siphons correctly'
+---
+
+import SwitchLab from '@/components/labs/SwitchLab';
+
+## Three devices, three jobs
+
+| Device | Output | Typical use |
+| --- | --- | --- |
+| **Gauge** (PI) | Local pointer, no signal | Local indication for operators and technicians |
+| **Switch** (PS) | A contact that opens or closes | Simple protection: low lube-oil pressure, high discharge pressure |
+| **Transmitter** (PT) | 4–20 mA (+ HART) or fieldbus | Control, monitoring, SIS |
+
+**Gauges** usually use a **Bourdon tube**, a curved, flattened tube that straightens under pressure and moves the pointer through gears. For low pressures, a **diaphragm** or **capsule** element is used instead.
+
+**Transmitters** use a small sensing element: **piezoresistive** (strain gauges on silicon), **capacitive** (a diaphragm between two capacitor plates), or **resonant** (frequency changes with stress). The electronics convert this to 4–20 mA.
+
+## Choosing a gauge
+
+- **Range:** the normal operating pressure should sit in the **middle third** of the scale. Steady pressure should not exceed about 75 % of full scale, and pulsating pressure about 66 %.
+- **Accuracy class** (EN 837-1): class 1.0 means ±1 % of full scale. Process gauges are often class 1.0 or 1.6; test gauges 0.25 or better.
+- **Liquid-filled** (glycerine or silicone): damps vibration and pulsation, and protects the movement.
+- **Safety pattern** gauges have a solid front wall and a blow-out back, for high pressures and gases.
+
+## Switches: setpoint and deadband
+
+A switch changes state at its **setpoint**, but doesn't change back until the pressure has moved away by the **deadband** (also called reset differential or hysteresis). Without a deadband, any noise around the setpoint would make the contact flicker.
+
+Switch contacts are often wired **fail-safe**: closed in the normal state, so that a broken wire looks the same as a trip.
+
+## Try it yourself
+
+<SwitchLab client:visible />
+
+## Pulsation protection
+
+Reciprocating pumps and compressors create fast pressure pulses. They wear out gauge movements, make switches chatter, and make transmitter readings noisy.
+
+- **Snubber:** a porous metal disc or a small orifice. Cheap and simple, but it can block with dirty fluids.
+- **Adjustable damper / needle valve:** tuneable restriction.
+- **Pulsation dampener:** a volume (sometimes with a bladder) that absorbs pulses.
+- **Transmitter damping:** an electronic time constant set by HART. It smooths the *signal*, but does not protect the sensor.
+- **Siphon (pigtail):** not for pulsation. It is a loop of tube filled with condensate, protecting gauges on **steam** from high temperature.
+
+<details>
+<summary>A low-oil-pressure switch trips the compressor at 1.5 bar falling, with 0.3 bar deadband. When does it reset?</summary>
+
+At **1.8 bar rising** (setpoint + deadband, because it is a falling-action switch).
+</details>
+
+## Key takeaways
+
+- Normal pressure in the middle third of the gauge scale.
+- Switch = setpoint + deadband. Deadband stops chattering.
+- Damp pulsation mechanically to protect the instrument, and electronically to smooth the signal.

@@ -1,0 +1,67 @@
+---
+title: 'Diaphragm seals and capillaries'
+module: '02-pressure'
+order: 5
+summary: 'Keep the process away from the sensor. Then account for the liquid column you just added.'
+minutes: 15
+objectives:
+  - 'Know when a diaphragm seal is needed'
+  - 'Calculate the head effect of a filled capillary'
+  - 'Explain why two-seal systems are independent of transmitter height'
+  - 'Recognise temperature effects on seal systems'
+---
+
+import SealLab from '@/components/labs/SealLab';
+
+A **diaphragm seal** (remote seal, chemical seal) puts a thin flexible metal diaphragm between the process and the transmitter. Behind the diaphragm, a sealed **fill fluid** carries the pressure, either directly or through a **capillary** tube, to the transmitter.
+
+## When do you need one?
+
+- **Corrosive** process: the diaphragm can be Hastelloy, tantalum or Monel, or have a PTFE lining
+- **Viscous, crystallising or slurry** process that would block an impulse line
+- **High temperature**: the capillary keeps the electronics away from the heat
+- **Hygienic** service (food, pharma): flush, cleanable connections
+- **Toxic** process: no impulse lines to leak or drain
+
+## The liquid column
+
+The fill fluid in the capillary is a liquid column, so it creates pressure:
+
+```text
+p = ρ_fill × g × h
+```
+
+1 m of silicone oil ≈ **92 mbar**. A seal 3 m above its transmitter adds about 275 mbar to every reading. This is removed with a zero trim at commissioning, but only at the temperature on that day.
+
+## Try it yourself
+
+<SealLab client:visible />
+
+## Two-seal DP systems
+
+On a closed tank, both the HI and LO side have seals. The fill fluid between the seals is equivalent to a column of height H (the seal spacing), so the transmitter always sees:
+
+```text
+DP = ρ_process·g·h_level − ρ_fill·g·H
+```
+
+This is why two-seal level transmitters usually have a **negative LRV** (zero elevation). It is also why **the transmitter height doesn't matter**. What does matter:
+
+- **Temperature.** The fill density changes, so the H column changes with it.
+- **Unequal capillary lengths or exposure** (one in the sun, one in the shade) cause different temperatures and drift.
+- **Response time.** Long, thin capillaries with viscous fill are slow, especially in cold weather.
+- **Vacuum.** The fill fluid must suit the lowest absolute pressure, or it boils.
+
+Many vendors offer **tuned** or **balanced** systems, such as direct-mounted HI and capillary LO, to reduce temperature effects. Their sizing software calculates the total effect.
+
+<details>
+<summary>A seal is 2 m below the transmitter, filled with silicone oil (934 kg/m³). What is the offset?</summary>
+
+934 × 9.81 × 2 ≈ 183 mbar, so the transmitter reads **183 mbar low** (the column pulls away from the transmitter).
+</details>
+
+## Key takeaways
+
+- A seal protects the sensor but adds a liquid column: ρ<sub>fill</sub>·g·h.
+- Two-seal DP: transmitter height doesn't matter, seal spacing does.
+- Temperature changes the fill density, which shows up as zero drift.

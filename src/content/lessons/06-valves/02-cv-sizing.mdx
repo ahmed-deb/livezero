@@ -1,0 +1,61 @@
+---
+title: 'Cv sizing'
+module: '06-valves'
+order: 2
+summary: 'How big should the valve be? Calculate Cv, check choked flow, and pick a size that controls well.'
+minutes: 15
+objectives:
+  - 'Calculate Kv and Cv for a liquid'
+  - 'Check for choked flow'
+  - 'Choose a valve size that works between 20 % and 80 % travel'
+---
+
+import CvSizingLab from '@/components/labs/CvSizingLab';
+
+The **flow coefficient** tells you how much a valve can pass:
+
+- **Cv** is the flow in **US gallons per minute** of water at 60 °F with a **1 psi** pressure drop.
+- **Kv** is the flow in **m³/h** of water with a **1 bar** pressure drop.
+- **Cv = 1.156 × Kv**
+
+For a liquid (non-choked):
+
+```text
+Kv = Q · √(SG / ΔP)          Q in m³/h, ΔP in bar, SG = specific gravity (water = 1)
+```
+
+Example: 60 m³/h of water, ΔP = 3 bar → Kv = 60 × √(1/3) = 34.6 → **Cv ≈ 40**.
+
+## Try it yourself
+
+<CvSizingLab client:visible />
+
+## Choked flow
+
+As ΔP increases, the pressure at the vena contracta (the narrowest point of the jet) falls. Once it reaches the liquid's vapour pressure, vapour bubbles block the flow, and **more ΔP doesn't give more flow**. The limit (IEC 60534-2-1):
+
+```text
+ΔP_choked = FL² · (P1 − FF · Pv)        FF = 0.96 − 0.28·√(Pv / Pc)
+```
+
+**FL** (liquid pressure recovery factor) depends on the valve style: about 0.9 for globe valves and around 0.6 for full-bore ball valves. Always size with the smaller of the real ΔP and ΔP_choked.
+
+## Good sizing practice
+
+- Size for **minimum, normal and maximum** flow, not just one point.
+- Aim for normal flow at about **50–70 % travel**, maximum at **≤ 80–90 %**, and minimum at **≥ 10–20 %**.
+- Oversizing is the most common mistake. The valve works near its seat, has poor resolution, and the seat erodes.
+- The line size is often one or two sizes larger than the valve. Reducers affect capacity, which the full IEC equation includes as the piping geometry factor Fp.
+- For gases and steam the equations are different (expansion factor, Mach limits), but the idea is the same. Use vendor software for final sizing.
+
+<details>
+<summary>A valve has Kv = 50. What flow will it pass at ΔP = 4 bar (water)?</summary>
+
+Q = Kv · √(ΔP/SG) = 50 × 2 = **100 m³/h**.
+</details>
+
+## Key takeaways
+
+- Kv = Q·√(SG/ΔP); Cv = 1.156·Kv.
+- Check choked flow: ΔP_choked = FL²(P1 − FF·Pv).
+- Pick a size that controls between 20 % and 80 % travel. Don't oversize.

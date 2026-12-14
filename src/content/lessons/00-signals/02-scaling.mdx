@@ -1,0 +1,68 @@
+---
+title: 'Ranges and scaling'
+module: '00-signals'
+order: 2
+summary: 'Zero-based, suppressed and elevated ranges, and the one formula that converts any of them.'
+minutes: 12
+objectives:
+  - 'Convert PV to mA and mA to PV for any range'
+  - 'Explain suppressed zero and elevated zero'
+  - 'Spot the difference between range, span, LRV, URV, LRL and URL'
+---
+
+import ScalingLab from '@/components/labs/ScalingLab';
+
+In Lesson 0.1 every range started at zero. Real instruments often don't. A pump discharge transmitter might only care about **2 to 10 bar**. A transmitter on a vacuum vessel might read **−1 to +1 bar**.
+
+## The vocabulary
+
+| Term | Meaning | Example (PT ranged 2–10 bar, sensor 0–40 bar) |
+| --- | --- | --- |
+| **LRV** | Lower Range Value: the PV at 4 mA | 2 bar |
+| **URV** | Upper Range Value: the PV at 20 mA | 10 bar |
+| **Span** | URV − LRV | 8 bar |
+| **Range** | LRV to URV | 2 to 10 bar |
+| **LRL / URL** | Lower/Upper Range *Limit* of the sensor: the most it can ever be set to | 0 / 40 bar |
+| **Turndown** | URL ÷ span | 40 ÷ 8 = 5:1 |
+
+The formula never changes:
+
+```text
+mA = 4 + 16 × (PV − LRV) / (URV − LRV)
+PV = LRV + (mA − 4) / 16 × (URV − LRV)
+```
+
+## Suppressed and elevated zero
+
+- **Suppressed zero:** the LRV is *above* zero, so the "zero" of the measurement is pushed down out of the range. Example: 2–10 bar. At 12 mA the pressure is 6 bar, not 5.
+- **Elevated zero:** the LRV is *below* zero. Common with vacuum, and with DP level transmitters that have a wet leg (Module 5). Example: −1 to +1 bar. At 12 mA the pressure is exactly **0**.
+
+You'll also hear these the other way round, "zero elevation" and "zero suppression". Different companies use the words differently, so always check the actual LRV and URV values rather than the name.
+
+## Try it yourself
+
+<ScalingLab client:visible />
+
+Get 5 practice questions right in a row before moving on. This calculation appears in almost every I&C interview.
+
+## Turndown matters
+
+A smart transmitter can be re-ranged to a smaller span, but its accuracy is usually quoted as a % of span **at a reference turndown**. Turning a 0–40 bar sensor down to 0–1 bar (40:1) often makes the real accuracy worse. Check the datasheet's turndown table before choosing a range.
+
+<details>
+<summary>A level transmitter is ranged −250 to +250 mbar. What does it send at 0 mbar?</summary>
+
+0 is halfway through the span, so **12 mA**.
+</details>
+
+<details>
+<summary>A 50–150 °C temperature transmitter sends 7 mA. What's the temperature?</summary>
+
+50 + (7 − 4)/16 × 100 = **68.75 °C**
+</details>
+
+## Key takeaways
+
+- One formula covers every range: just use the right LRV and span.
+- 4 mA means **LRV**, which is not always zero.
+- Span = URV − LRV. Turndown = URL ÷ span.

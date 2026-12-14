@@ -1,0 +1,58 @@
+---
+title: 'Signal lines and instrument loops'
+module: '01-drawings'
+order: 2
+summary: 'Read the lines between symbols, and know which drawing to open for which job.'
+minutes: 12
+objectives:
+  - 'Identify pneumatic, electric, capillary and data lines'
+  - 'Trace a control loop on a P&ID'
+  - 'Know what a loop diagram, hook-up and instrument index are for'
+---
+
+import LinesLab from '@/components/labs/LinesLab';
+
+The symbols tell you *what* each instrument is. The **lines** tell you how the instruments connect, and what kind of signal travels between them.
+
+## Try it yourself
+
+<LinesLab client:visible />
+
+## Tracing a loop
+
+A typical flow control loop on a P&ID:
+
+1. **FE-101**, the orifice plate in the process line
+2. Process connection lines (thin, solid) to **FT-101**, the DP transmitter
+3. Electric signal (dashed) to **FIC-101**, a circle in a square, so a DCS controller
+4. Electric signal (dashed) out to **FY-101**, the I/P converter
+5. Pneumatic signal (with the // marks) to **FV-101**, the control valve
+
+Follow the loop number. Everything with **101** belongs to the same loop.
+
+## Which drawing for which job?
+
+| Drawing | What it shows | Use it to… |
+| --- | --- | --- |
+| **P&ID** | Process, equipment, instruments, control functions | Understand *what* the plant does |
+| **Loop diagram** | Every wire and terminal from field device to DCS card | Troubleshoot or commission a loop |
+| **Hook-up drawing** | How an instrument is physically connected: valves, fittings, tubing | Install it correctly |
+| **Instrument index** | A list of all tags with range, location, datasheet number | Find anything quickly |
+| **Datasheet** | Full specification of one instrument | Buy, configure or check it |
+| **Cause & effect matrix** | Which trip causes which action | Understand interlocks (Lesson 1.3) |
+
+## Reading a loop diagram
+
+A loop diagram follows the signal through every connection: transmitter terminals → field junction box (terminal number) → multicore cable (pair number) → marshalling cabinet → barrier or isolator → DCS I/O card (channel). When a loop is dead, you walk this drawing from one end to the other with a multimeter.
+
+<details>
+<summary>On a P&ID, a line with two small slashes repeated along it connects FY-101 to FV-101. What travels in it?</summary>
+
+An **air (pneumatic) signal**, typically 0.2–1.0 bar (3–15 psi), from the I/P converter to the valve actuator.
+</details>
+
+## Key takeaways
+
+- Dashed = electric, // = pneumatic, X = capillary, small circles = data link.
+- The P&ID is the overview; the loop diagram is what you take to the field.
+- Always check the drawing's own legend sheet.

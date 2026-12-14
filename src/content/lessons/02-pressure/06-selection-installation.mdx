@@ -1,0 +1,57 @@
+---
+title: 'Selection and installation'
+module: '02-pressure'
+order: 6
+summary: 'Pick the right transmitter, and mount it so gas, condensate and steam stay where they belong.'
+minutes: 12
+objectives:
+  - 'Choose the transmitter position for liquid, gas and steam'
+  - 'Install impulse lines correctly'
+  - 'Fill in the key points of a pressure transmitter datasheet'
+---
+
+import ImpulseLineLab from '@/components/labs/ImpulseLineLab';
+
+Most "faulty transmitters" in the field are actually **installation problems**: trapped gas, condensate, a blocked impulse line, or a leaking fitting.
+
+## Try it yourself
+
+<ImpulseLineLab client:visible />
+
+## The golden rules
+
+| Service | Tap position | Transmitter | Why |
+| --- | --- | --- | --- |
+| **Liquid** | Side of pipe (around 3–4 o'clock or 8–9 o'clock) | **Below** the tap | Gas rises back into the pipe |
+| **Gas** | Top or upper side | **Above** the tap | Condensate drains back |
+| **Steam** | Side | **Below**, with filled legs / condensate pots | Water protects the sensor from heat |
+
+- Slope impulse lines continuously (around **1:10**), with no dips or humps.
+- Keep them **short**, and both DP legs at the **same temperature**.
+- Fit a **manifold** (Lesson 2.2) and a **test/vent point**.
+- **Heat trace** lines that can freeze or where the process solidifies, but don't overheat them.
+- Support tubing properly. A transmitter is not a pipe support.
+
+## Selection checklist (datasheet)
+
+1. **Process:** fluid, normal/min/max pressure and temperature, vacuum?
+2. **Range:** LRV/URV, plus the sensor's URL (Lesson 0.2 turndown)
+3. **Type:** gauge, absolute or DP, with static pressure rating for DP
+4. **Wetted materials:** 316L stainless as standard; Hastelloy C for chlorides; Monel for HF; gold-plated diaphragm for hydrogen permeation
+5. **Process connection:** ½" NPT, flanged, or remote seal
+6. **Output:** 4–20 mA HART, fieldbus, or wireless
+7. **Hazardous area:** Ex d (flameproof) or Ex i (intrinsically safe), with gas group and temperature class
+8. **Accuracy, stability, response time,** and SIL capability if used in a SIS
+9. **Accessories:** manifold, mounting bracket, display, cable gland
+
+<details>
+<summary>A DP flow transmitter on a gas line reads erratically every morning, then settles. What's a likely cause?</summary>
+
+The transmitter is probably mounted **below** the taps. Overnight cooling condenses liquid into the impulse lines, creating changing liquid columns. Re-mount it above the taps, or add drain pots.
+</details>
+
+## Key takeaways
+
+- Liquid: below. Gas: above. Steam: below with filled legs.
+- Slope the lines; no dips, no humps.
+- The datasheet is the transmitter's ID card. Fill it in completely.

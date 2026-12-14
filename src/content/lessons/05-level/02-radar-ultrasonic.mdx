@@ -1,0 +1,59 @@
+---
+title: 'Radar and ultrasonic level'
+module: '05-level'
+order: 2
+summary: 'Send a pulse, time the echo. Simple in principle; the details are in the echo curve.'
+minutes: 14
+objectives:
+  - 'Calculate distance from echo time'
+  - "Explain why ultrasonic needs temperature compensation and radar doesn't"
+  - 'Recognise lost echoes, blocking distance and false echoes'
+---
+
+import TofLab from '@/components/labs/TofLab';
+
+A **non-contact** level gauge sits on top of the tank, sends a pulse down, and times the echo from the surface:
+
+```text
+distance = speed × time / 2         level = reference height − distance
+```
+
+- **Ultrasonic:** sound, about 343 m/s at 20 °C. A 10 m round trip takes about 58 ms.
+- **Radar:** microwaves at the speed of light. The same distance takes about 67 **nano**seconds, so radar electronics use clever signal processing (FMCW or pulse sampling).
+
+## Try it yourself
+
+<TofLab client:visible />
+
+## The echo curve
+
+Every modern gauge shows an **echo curve**: signal strength against distance. Learn to read it. Most level-gauge troubleshooting happens here.
+
+- **Surface echo:** the peak the gauge should pick.
+- **Blocking distance (near zone):** a region close to the gauge where nothing can be measured.
+- **False echoes:** ladders, agitators, nozzles, welds and heating coils. Fix with a **false-echo mapping**, best done when the tank is empty.
+- **Threshold:** echoes below it are ignored. Foam, turbulence and low-dielectric products give weak echoes.
+
+## Radar vs ultrasonic
+
+| | Ultrasonic | Radar (non-contact) | Guided-wave radar |
+| --- | --- | --- | --- |
+| Temperature/pressure effect | Large: needs compensation | Negligible | Negligible |
+| Vapour, dust, foam | Poor | Good (foam can still be a problem) | Very good |
+| Low-dielectric products | Fine | Weaker echo | Good |
+| Cost | Low | Medium | Medium |
+| Typical use | Water, wastewater, open channels | Storage tanks, process vessels | Interfaces, foam, small vessels |
+
+**Guided-wave radar (GWR)** sends the pulse down a rod or cable probe, so the signal is concentrated. It can also measure the **interface** between two liquids, such as oil on water.
+
+<details>
+<summary>An ultrasonic gauge on a hot (60 °C) tank has no temperature compensation. Does it read high or low?</summary>
+
+**High.** Sound is faster in hot air, so the echo returns earlier than the gauge expects. The gauge thinks the surface is closer, meaning a higher level.
+</details>
+
+## Key takeaways
+
+- distance = speed × time / 2.
+- Ultrasonic depends on the speed of sound (temperature); radar doesn't.
+- Read the echo curve, and do a false-echo mapping at commissioning.

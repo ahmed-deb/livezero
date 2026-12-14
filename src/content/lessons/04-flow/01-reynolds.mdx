@@ -1,0 +1,55 @@
+---
+title: 'Reynolds number and flow profiles'
+module: '04-flow'
+order: 1
+summary: 'Before measuring flow, know what kind of flow it is: laminar, transitional or turbulent.'
+minutes: 12
+objectives:
+  - 'Calculate the Reynolds number'
+  - 'Tell laminar from turbulent flow and know why meters care'
+  - 'Understand straight-run requirements'
+---
+
+import ReynoldsLab from '@/components/labs/ReynoldsLab';
+
+Every flowmeter makes an assumption about **how** the fluid moves through the pipe. The **Reynolds number** tells you whether that assumption holds:
+
+```text
+Re = ρ · v · D / μ
+ρ = density (kg/m³)   v = mean velocity (m/s)   D = pipe inner diameter (m)   μ = dynamic viscosity (Pa·s)
+```
+
+It compares **inertia** (fluid wants to keep going) with **viscosity** (fluid wants to stick together). No units, just a number.
+
+| Re | Regime | Profile |
+| --- | --- | --- |
+| < 2300 | **Laminar** | Parabolic: centre = 2 × average velocity |
+| 2300–4000 | **Transitional** | Unstable, switching |
+| > 4000 | **Turbulent** | Flat: most of the pipe near the average |
+
+## Try it yourself
+
+<ReynoldsLab client:visible />
+
+## Why it matters for measurement
+
+- **DP meters** (orifice, Venturi): the discharge coefficient C depends on Re. ISO 5167 sets minimum Re limits.
+- **Turbine and vortex meters**: their K-factor shifts at low Re, so they lose linearity.
+- **Magnetic and ultrasonic meters**: they assume a fully developed turbulent profile.
+- **Coriolis and positive-displacement meters**: largely independent of Re. Good for viscous fluids.
+
+## Straight run
+
+Elbows, valves and reducers distort the profile and create **swirl**. Meters need straight pipe before them (often 10–30 D upstream and 5 D downstream, depending on the meter and fittings) or a **flow conditioner**. Check the meter's manual and ISO 5167 tables. Not enough straight run is one of the most common causes of flow measurement error.
+
+<details>
+<summary>Light crude (ρ = 850 kg/m³, μ = 10 mPa·s) flows at 0.5 m/s in a 50 mm pipe. Laminar or turbulent?</summary>
+
+Re = 850 × 0.5 × 0.05 / 0.01 = **2125**: laminar.
+</details>
+
+## Key takeaways
+
+- Re = ρvD/μ. Below 2300 laminar, above 4000 turbulent.
+- Most meters expect turbulent, fully developed flow.
+- Viscous fluids in small pipes are often laminar, so choose the meter type carefully.

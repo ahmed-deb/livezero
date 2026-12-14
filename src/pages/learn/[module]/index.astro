@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { modules } from '@/data/modules';
+import { url } from '@/lib/url';
+
+export async function getStaticPaths() {
+  return modules.filter((m) => m.status === 'live').map((m) => ({ params: { module: m.id }, props: { mod: m } }));
+}
+
+const { mod } = Astro.props;
+const lessons = (await getCollection('lessons', (l) => l.data.module === mod.id && !l.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const totalMinutes = lessons.reduce((s, l) => s + l.data.minutes, 0);
+---
+
+<BaseLayout title={`Module ${mod.number}: ${mod.title}`} description={mod.summary}>
+  <div class="bg-navy-soft text-white">
+    <div class="mx-auto max-w-3xl px-5 pt-10 pb-12">
+      <p class="text-sm text-mist"><a href={url('/#modules')} class="hover:text-white">Modules</a></p>
+      <p class="mt-6 font-mono text-sm text-live">Module {mod.number} · {lessons.length} lessons · {totalMinutes} min</p>
+      <h1 class="mt-1 text-3xl font-bold leading-tight md:text-4xl">{mod.title}</h1>
+      <p class="mt-3 text-lg text-mist">{mod.summary}</p>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-3xl px-5">
+    <ol class="-mt-6 space-y-3">
+      {
+        lessons.map((l) => (
+          <li>
+            <a
+              href={url(`/learn/${l.id}/`)}
+              class="flex gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-mist/70 transition hover:ring-live"
+            >
+              <span class="font-mono text-lg text-live">
+                {Number(mod.number)}.{l.data.order}
+              </span>
+              <span class="flex-1">
+                <span class="block font-semibold">{l.data.title}</span>
+                <span class="mt-1 block text-sm text-steel">{l.data.summary}</span>
+              </span>
+              <span class="hidden text-sm whitespace-nowrap text-steel sm:block">{l.data.minutes} min</span>
+            </a>
+          </li>
+        ))
+      }
+      {
+        (mod.planned ?? []).map((t) => (
+          <li class="flex gap-4 rounded-xl border border-dashed border-mist p-5 text-steel">
+            <span class="font-mono text-lg">·</span>
+            <span class="flex-1">{t}</span>
+            <span class="text-xs">coming soon</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</BaseLayout>

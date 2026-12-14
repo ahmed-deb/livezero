@@ -1,0 +1,76 @@
+---
+title: 'DP flow: orifice plates and Venturi tubes'
+module: '04-flow'
+order: 2
+summary: 'The most common flowmeter in oil, gas and power. Learn why it needs a square root, and what limits its range.'
+minutes: 16
+objectives:
+  - 'Explain Bernoulli and the DP–flow relationship'
+  - 'Apply square-root extraction correctly'
+  - 'Explain beta ratio, turndown and permanent pressure loss'
+  - 'Know what keeps an orifice installation accurate'
+---
+
+import OrificeLab from '@/components/labs/OrificeLab';
+
+Put a restriction in a pipe and the fluid has to **speed up** to get through it. Energy is conserved (Bernoulli), so faster means **lower pressure**. Measure the pressure difference across the restriction, and you know the flow.
+
+```text
+Q ∝ √DP        or        DP ∝ Q²
+```
+
+The full ISO 5167 equation:
+
+```text
+qm = C / √(1 − β⁴) · ε · (π/4)·d² · √(2·ΔP·ρ)
+```
+
+- **C**, the discharge coefficient, about 0.60 for an orifice and 0.995 for a Venturi
+- **β = d/D**, the bore divided by the pipe diameter, typically 0.2–0.75
+- **ε**, the expansibility factor: 1 for liquids, slightly below 1 for gases
+
+## Try it yourself
+
+<OrificeLab client:visible />
+
+## Square-root extraction
+
+The transmitter measures **DP**, but you want **flow**. So somewhere, a square root must be taken:
+
+- **in the transmitter** (output configured as "square root"), **or**
+- **in the DCS** (input block set to square root).
+
+**Never both, never neither.** Doing it twice reads high; forgetting it reads low. Check this first when commissioning a flow loop.
+
+## Turndown
+
+At 10 % flow, DP is only **1 %** of range. A 0.1 % zero error in the transmitter becomes a 5 % flow error there. Practical turndown is therefore about **3:1 to 5:1** for a single transmitter. Solutions: a **low-flow cut-off** (show 0 below about 5 %), stacked transmitters for two ranges, or another meter type.
+
+## Orifice vs Venturi
+
+| | Orifice | Venturi |
+| --- | --- | --- |
+| Cost | Low, easy to change | High |
+| Permanent pressure loss | High (often 50–75 % of DP) | Low (about 5–20 % of DP) |
+| Straight run needed | Long | Shorter |
+| Dirty fluids | Sharp edge wears, so accuracy drifts | Tolerant |
+
+## What keeps an orifice accurate
+
+- A **sharp upstream edge**, installed the right way round (the bevel faces downstream)
+- The correct **bore**: check the tag stamped on the handle
+- Enough **straight run**, and a concentric, clean plate
+- The correct **tapping** type (flange, corner, D–D/2) matching the calculation
+- Impulse lines installed for the service (Lesson 2.6)
+
+<details>
+<summary>A flow transmitter reads 50 % of DP range. With square-root extraction, what is the flow?</summary>
+
+√0.5 = **70.7 %** of maximum flow.
+</details>
+
+## Key takeaways
+
+- DP ∝ Q², so take exactly one square root, in the transmitter or the DCS.
+- Low flow means tiny DP, which limits turndown.
+- An orifice is cheap but wastes energy; a Venturi is expensive but efficient.

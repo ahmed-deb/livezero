@@ -1,0 +1,69 @@
+---
+title: 'Loop power budget'
+module: '00-signals'
+order: 3
+summary: 'Every resistor in the loop eats voltage. Learn to check that the transmitter will still have enough at 22 mA.'
+minutes: 12
+objectives:
+  - 'Calculate the voltage left at a transmitter'
+  - 'Read a transmitter load diagram'
+  - 'Find the maximum cable length for a loop'
+  - 'Explain why barriers and HART resistors matter'
+---
+
+import LoopBudgetLab from '@/components/labs/LoopBudgetLab';
+
+A 2-wire transmitter needs a minimum voltage across its terminals to work. This is its **lift-off voltage**, typically **10.5–12 V** for a HART transmitter. Everything else in the loop uses up voltage as the current flows through it:
+
+```text
+V_transmitter = V_supply − I × (R_receiver + R_cable + R_barrier + …)
+```
+
+The worst case is at **maximum current**. Check at **20.5–22 mA**, not 20 mA, because the transmitter must still be able to send its over-range and NAMUR fail-high (≥ 21 mA) signals.
+
+## A worked example
+
+24 V supply, 250 Ω receiver, 1 km of 1 mm² cable, transmitter needs 12 V.
+
+- Cable: 2 cores × 1000 m × 0.0172 Ω·mm²/m ÷ 1 mm² ≈ **34 Ω**
+- Total R = 250 + 34 = **284 Ω**
+- At 22 mA: 24 − 0.022 × 284 = **17.8 V**, comfortably above 12 V ✓
+
+## The load diagram
+
+Every transmitter datasheet has a graph of **allowed loop resistance against supply voltage**. It's a straight line:
+
+```text
+R_max = (V_supply − V_lift-off) / 0.022 A
+```
+
+Any working point **under** the line is fine.
+
+## Try it yourself
+
+<LoopBudgetLab client:visible />
+
+**Things to try:**
+
+1. Add a Zener barrier (for a hazardous-area loop) and watch the margin disappear.
+2. With the barrier in, find the smallest supply voltage that still works.
+3. Set the supply to 18 V, then use the cable length slider to find when the loop fails.
+
+## Where the voltage goes in real loops
+
+- **The receiver input.** 250 Ω is common, and is needed for HART communication.
+- **Intrinsic-safety barriers.** Zener barriers add a few hundred ohms. Isolating barriers instead supply a fixed, lower voltage to the field.
+- **Indicators in the loop** (loop-powered displays) drop roughly 1–4 V.
+- **Long, thin cable.** Usually small, but it adds up on remote wellheads and tank farms.
+
+<details>
+<summary>A loop has 24 V, 250 Ω, a 340 Ω Zener barrier and 50 Ω of cable. The transmitter needs 12 V. Does it work at 22 mA?</summary>
+
+24 − 0.022 × 640 = **9.9 V**, which is below 12 V. **It fails.** You need a higher supply, an isolating barrier, or a transmitter with a lower lift-off voltage.
+</details>
+
+## Key takeaways
+
+- Check the voltage budget at **22 mA**.
+- Lift-off voltage comes from the datasheet; resistance comes from your loop drawing.
+- If the budget is too tight, the signal clips at high current. You'll see a "stuck" reading that never reaches 20 mA.

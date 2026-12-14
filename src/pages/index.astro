@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { modules } from '@/data/modules';
+import { url } from '@/lib/url';
+
+const lessonCount = (await getCollection('lessons', (l) => !l.data.draft)).length;
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-navy text-white">
+    <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full opacity-30" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+      <polyline
+        points="0,120 300,120 340,120 370,40 400,150 430,95 460,120 800,120 830,120 860,60 890,140 915,110 940,120 1200,120"
+        fill="none"
+        stroke="#1ABC9C"
+        stroke-width="3"
+        vector-effect="non-scaling-stroke"></polyline>
+    </svg>
+    <div class="relative mx-auto max-w-6xl px-5 pt-20 pb-28">
+      <p class="font-mono text-sm text-live">{modules.length} modules · {lessonCount} lessons · every lesson hands-on</p>
+      <h1 class="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
+        Start from zero.<br /><span class="text-live">Stay live.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-mist">
+        Learn Instrumentation &amp; Control by doing: move the process, break the wire, size the valve, and watch the
+        signals respond in real time.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={url('/learn/00-signals/01-why-4-ma/')} class="rounded-lg bg-live px-5 py-3 font-semibold text-navy hover:brightness-110">
+          Start with Lesson 0.1 →
+        </a>
+        <a href="#modules" class="rounded-lg px-5 py-3 font-semibold text-white ring-1 ring-mist/50 hover:bg-navy-soft">
+          See all modules
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="relative z-10 mx-auto -mt-12 grid max-w-6xl gap-4 px-5 md:grid-cols-3">
+    {
+      [
+        ['Interactive labs', 'Change values, simulate faults, and see the instrument and the control system react.'],
+        ['Real engineering', 'Every calculation follows the standards (ISA, IEC, NAMUR, ISO) and is tested.'],
+        ['Field-ready', 'Built around what technicians and engineers actually do on site.'],
+      ].map(([t, d]) => (
+        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-mist/70">
+          <p class="font-semibold">{t}</p>
+          <p class="mt-1.5 text-sm text-steel">{d}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Modules -->
+  <section id="modules" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-20">
+    <h2 class="text-3xl font-bold">Modules</h2>
+    <p class="mt-2 text-steel">From the 4–20 mA loop to HART troubleshooting.</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        modules.map((m) => {
+          const live = m.status === 'live';
+          const Tag = live ? 'a' : 'div';
+          return (
+            <Tag
+              href={live ? url(`/learn/${m.id}/`) : undefined}
+              class:list={[
+                'group flex flex-col rounded-xl bg-white p-5 ring-1 ring-mist/70 transition',
+                live ? 'hover:-translate-y-0.5 hover:shadow-md hover:ring-live' : 'opacity-80',
+              ]}
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-2xl font-medium text-live">{m.number}</span>
+                {live ? (
+                  <span class="rounded-full bg-live/15 px-2 py-0.5 text-xs font-medium text-[#12876f]">Available</span>
+                ) : (
+                  <span class="rounded-full bg-cloud px-2 py-0.5 text-xs text-steel">Coming soon</span>
+                )}
+              </div>
+              <h3 class="mt-3 font-semibold leading-snug">{m.title}</h3>
+              <p class="mt-1.5 text-sm text-steel">{m.summary}</p>
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                {m.topics.map((t) => (
+                  <li class="rounded bg-cloud px-1.5 py-0.5 text-xs text-navy-soft">{t}</li>
+                ))}
+              </ul>
+            </Tag>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

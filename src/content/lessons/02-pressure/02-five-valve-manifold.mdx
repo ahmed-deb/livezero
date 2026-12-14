@@ -1,0 +1,90 @@
+---
+title: 'The 5-valve manifold'
+module: '02-pressure'
+order: 2
+summary: 'Isolate, equalize, vent, and do it in the right order. One wrong valve can wreck a DP cell or release process.'
+minutes: 15
+objectives:
+  - 'Name the five valves and what each one does'
+  - 'Put a DP transmitter into service without overpressuring it'
+  - 'Take it out of service and depressurise it safely'
+  - 'Check the zero at full static pressure'
+---
+
+import ManifoldLab from '@/components/labs/ManifoldLab';
+
+A DP transmitter measuring flow across an orifice might see only **250 mbar** of difference, while sitting on a line at **20 bar** of static pressure. The sensor is built to measure a small difference, not to hold the full line pressure on one side.
+
+The **manifold** is a block of valves bolted directly to the transmitter. It lets a technician isolate, equalize, vent and check the transmitter **without** disturbing the process piping.
+
+## The five valves
+
+| Valve | Connects | Purpose |
+| --- | --- | --- |
+| **HI block** | HI process → HI chamber | Isolates the high-pressure side |
+| **LO block** | LO process → LO chamber | Isolates the low-pressure side |
+| **HI equalizer** | HI chamber → middle | Joins the HI chamber to the middle passage |
+| **LO equalizer** | LO chamber → middle | Joins the LO chamber to the middle passage |
+| **Vent** | Middle → atmosphere | Depressurises, drains, or connects a test source |
+
+A **3-valve** manifold has two blocks and a single equalizer. The 5-valve design adds a second equalizer and a vent, which makes zero checks and calibration in place much easier and safer.
+
+## The three dangers
+
+1. **One-sided overpressure.** Full static pressure on one side and nothing on the other. On a low-range cell this can cause a permanent zero shift or damage.
+2. **Venting process.** The vent is open while a path to the process exists. With steam, hydrocarbons or toxic gas, this is a safety incident.
+3. **Process bypass.** Both blocks and both equalizers open at the same time. Process flows from HI to LO through the manifold, the reading drops to zero, and the manifold seats erode.
+
+## Try it yourself
+
+<ManifoldLab client:visible />
+
+Pick a task and try to complete it **without the hint** and **without triggering any hazard**. Then use **Free play** to cause each hazard on purpose, so you recognise it in the field.
+
+## The procedures
+
+**Put in service** (starting isolated and vented, with both equalizers open):
+
+1. Confirm both equalizers are open, then close the vent
+2. Open the HI block **slowly**. Pressure reaches both chambers, so DP stays 0
+3. Close both equalizers
+4. Open the LO block
+
+**Take out of service:**
+
+1. Close the LO block
+2. Close the HI block
+3. Open both equalizers
+4. Open the vent
+
+**Zero check at static pressure:**
+
+1. Close the LO block
+2. Open both equalizers. Both chambers now see HI pressure, so DP = 0: read the zero
+3. To return: close the equalizers, then open the LO block
+
+## Field tips
+
+- **Open valves slowly**, especially the first block valve. A sudden pressure surge can shift the zero even when the sequence is right.
+- On **steam** or **condensable-vapour** service, the impulse lines are filled with liquid (wet legs). Don't vent or drain them unnecessarily. If the legs lose their fill, the reading will be wrong until they refill.
+- Check your company's procedure: some sites require a specific equalizer order, or a permit before venting.
+- After any work, check the fittings for leaks with leak-detection spray.
+
+<details>
+<summary>Why must the equalizers be open when you open the HI block?</summary>
+
+So the pressure entering the HI chamber also reaches the LO chamber through the equalizers. Both sides rise together and the cell never sees a large DP.
+</details>
+
+<details>
+<summary>The transmitter reads exactly 0 mbar while the plant is running normally. What could the manifold be doing?</summary>
+
+An equalizer may have been left open (process bypass), or a block valve may be closed. Check the valve positions before suspecting the transmitter.
+</details>
+
+## Key takeaways
+
+- **Equalize first, then pressurise. Isolate first, then vent.**
+- The vent is the last valve you open and the first you close.
+- Never have both blocks and the equalizers open together.
+- Valve order matters as much as valve position.
